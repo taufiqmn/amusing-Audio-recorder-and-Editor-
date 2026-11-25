@@ -1,5 +1,7 @@
 # Amusing Audio Studio (Takeflow engine)
 
+*Made by Md Taufiqur Rahman*
+
 The home page (`public/index.html`) is a **timeline editor**: audio lives on a timeline as clips.
 
 - **C** cutter tool: click anywhere to cut. **K** cuts at the playhead.

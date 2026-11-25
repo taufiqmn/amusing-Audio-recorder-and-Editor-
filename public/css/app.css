@@ -75,6 +75,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .logo { width: 30px; height: 30px; }
+.credit { padding: 14px 16px 22px; text-align: center; font-size: 12px; color: var(--muted, #9a9ab0); }
+.credit strong { font-weight: 650; }
 .wordmark { font: 700 21px/1 var(--font-display); letter-spacing: -0.02em; }
 .project { flex: 1 1 220px; min-width: 160px; }
 .project-name {

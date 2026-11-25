@@ -1,5 +1,5 @@
 // Enhance Studio service worker (scope /studio/). The app shell and the Standard tier work offline.
-const VERSION = 'enhance-studio-v1.0.0';
+const VERSION = 'enhance-studio-v1.0.1';
 const FILES = [
   './',
   'css/studio.css',

@@ -1,5 +1,6 @@
 {
   "name": "Amusing Audio Studio",
+  "author": "Md Taufiqur Rahman",
   "short_name": "Audio Studio",
   "description": "Record, cut, re-record, clean up and export voice audio on a real timeline. Private: nothing is uploaded.",
   "start_url": "./",
