@@ -214,7 +214,12 @@ function expint(x) { // exponential integral E1(x)
 export class Spectral {
   /**
    * opts: rt60 (s), echo (0..1.5 over-subtraction), echoFloorDb, noiseProfile (Float64Array power per bin | null),
-   *       noise (0..1, learned profile weight), floorDb, mmse (0..1 strength of the log-MMSE estimator)
+   *       noise (0..1, learned profile weight), floorDb, mmse (0..1 strength of the log-MMSE estimator),
+   *       background (Float64Array power per bin | null): the recording's background spectrum from the analysis pass;
+   *         the noise tracker does not rise on bins more than 9 dB above it.
+   *         Without it the percentile tracker climbs into long stretches of speech and then removes the quiet
+   *         parts of the voice itself (between harmonics, consonants): the "robot/underwater" sound (docs/TUNING.md).
+   *       mmseFloorDb: deepest log-MMSE gain (default −12 − 14·mmse dB)
    */
   constructor(nCh, fs, opts) {
     this.N = 1024; this.H = 256; this.fs = fs; this.o = opts;
@@ -237,7 +242,10 @@ export class Spectral {
     this.mmse = opts.mmse || 0; this.Pn = null; this.frames = 0; this.Pprev = new Float64Array(K); this.Gm = new Float64Array(K).fill(1);
     this.rise = Math.pow(10, (3 * this.H) / fs / 10); // noise estimate may rise 3 dB/s
     this.riseFast = Math.pow(10, (40 * this.H) / fs / 10);
-    this.gminMmse = dbToGain(-12 - 14 * this.mmse - (opts.noiseProfile ? 6 : 0));
+    this.gminMmse = dbToGain(opts.mmseFloorDb ?? (-12 - 14 * this.mmse - (opts.noiseProfile ? 6 : 0)));
+    this.over = opts.over ?? 1.25; // noise over-estimate in the log-MMSE estimator
+    this.bgP = opts.background && opts.bgFloor ? Float64Array.from(opts.background, (v) => v * opts.bgFloor) : null;
+    this.bgDb = opts.background ? Float64Array.from(opts.background, (v) => 10 * Math.log10(v * 8 + 1e-20)) : null;
     this.olaScale = (2 * this.H) / this.N; // sqrt-Hann analysis+synthesis at 75 % overlap sums to N/(2H)
   }
   process(chs) {
@@ -264,16 +272,23 @@ export class Spectral {
       if (e > 1e-12) {
         this.live = (this.live || 0) + 1; const c = this.live < 190 ? 1.0 : 0.25;
         if (!this.PnDb) this.PnDb = Float64Array.from(P, (v) => 10 * Math.log10(v + 1e-20));
-        else for (let k = 0; k < K; k++) { const d = 10 * Math.log10(P[k] + 1e-20); this.PnDb[k] += d > this.PnDb[k] ? 0.2 * c : -0.8 * c; }
+        else for (let k = 0; k < K; k++) {
+          const d = 10 * Math.log10(P[k] + 1e-20);
+          // with a background spectrum from the analysis pass, a bin clearly above it (> 9 dB) is voice:
+          // the estimate may fall there but not rise, so long phrases cannot pull it up into the voice
+          if (d > this.PnDb[k]) { if (!this.bgDb || d < this.bgDb[k]) this.PnDb[k] += 0.2 * c; } else this.PnDb[k] -= 0.8 * c;
+        }
       }
       if (!this.Pn) this.Pn = new Float64Array(K).fill(1e-14);
-      if (this.PnDb) for (let k = 0; k < K; k++) this.Pn[k] = 4.48 * Math.pow(10, this.PnDb[k] / 10);
+      // the running estimate never drops below the recording's average background (analysis pass) × bgFloor:
+      // fluctuating noise (street, voices, traffic) has its 20th percentile far below its average level
+      if (this.PnDb) for (let k = 0; k < K; k++) { const v = 4.48 * Math.pow(10, this.PnDb[k] / 10); this.Pn[k] = this.bgP ? Math.max(v, this.bgP[k]) : v; }
       const G = new Float64Array(K); const echo = this.o.echo || 0, nAmt = this.o.noise || 0, prof = this.o.noiseProfile;
       for (let k = 0; k < K; k++) {
         let g = 1; const p = Math.max(this.Psm[k], 1e-20);
         if (this.mmse > 0) {
           // log-MMSE spectral amplitude estimator with decision-directed a-priori SNR
-          const pn = Math.max(1e-14, 1.25 * Math.max(this.Pn[k], prof ? prof[k] * (1 + 2 * nAmt) : 0));
+          const pn = Math.max(1e-14, this.over * Math.max(this.Pn[k], prof ? prof[k] * (1 + 2 * nAmt) : 0));
           const gam = P[k] / pn; const xi = Math.max(0.98 * (this.Gm[k] * this.Gm[k] * this.Pprev[k]) / pn + 0.02 * Math.max(gam - 1, 0), 0.003);
           const v = (xi / (1 + xi)) * gam; let gm = (xi / (1 + xi)) * Math.exp(0.5 * expint(Math.max(v, 1e-6)));
           gm = Math.min(1, Math.max(gm, this.gminMmse)); this.Gm[k] = gm; this.Pprev[k] = P[k];
@@ -315,10 +330,45 @@ export function toneEQ(nCh, fs, { hp = 80, warmthDb = 0, mudDb = 0, presenceDb =
   return new FilterChain(cs, nCh);
 }
 
+/* ---------------- 5b. Presence and air (after noise removal) ---------------- */
+
+/**
+ * Broad presence lift (centre 3.2 kHz, Q 0.7: about 2–5 kHz), gentle air shelf (9 kHz) and an optional
+ * harmonic exciter. The exciter squares the 2.5–9 kHz band (normalised by its own level, so it is
+ * level-independent) and keeps only what lands above 5 kHz: new upper harmonics of consonants that noise
+ * removal or a dull microphone took away. Squaring makes only 2nd-order products (≤ 18 kHz from a ≤ 9 kHz
+ * band), so nothing aliases at 48 kHz.
+ */
+export class PresenceAir {
+  constructor(nCh, fs, { presenceDb = 0, airDb = 0, exciter = 0 } = {}) {
+    const cs = [];
+    if (presenceDb) cs.push(bq('peaking', fs, 3200, 0.7, presenceDb));
+    if (airDb && fs > 24000) cs.push(bq('highshelf', fs, 9000, 0.6, airDb));
+    this.linear = new FilterChain(cs, nCh); this.ex = Math.max(0, Math.min(1, exciter)); this.latency = 0;
+    if (this.ex > 0) {
+      this.src = new FilterChain([bq('highpass', fs, 2500, 0.7), bq('lowpass', fs, 9000, 0.7), bq('lowpass', fs, 9000, 0.7)], nCh);
+      this.dst = new FilterChain([bq('highpass', fs, 5000, 0.7), bq('highpass', fs, 5000, 0.7), bq('lowpass', fs, Math.min(16000, fs * 0.45), 0.7)], nCh);
+      this.env = new Float64Array(nCh); this.aE = coef(8, fs);
+    }
+  }
+  process(chs) {
+    const y = this.linear.c.length ? this.linear.process(chs) : chs.map((x) => Float32Array.from(x));
+    if (!this.ex) return y;
+    const g = 0.6 * this.ex;
+    return y.map((x, c) => {
+      const b = this.src.processChannel(x, c), h = new Float32Array(x.length); let e = this.env[c];
+      for (let i = 0; i < x.length; i++) { const v = b[i]; e = this.aE * e + (1 - this.aE) * v * v; h[i] = (v * v) / Math.sqrt(e + 1e-14); }
+      this.env[c] = e; const hh = this.dst.processChannel(h, c);
+      for (let i = 0; i < x.length; i++) x[i] += g * hh[i];
+      return x;
+    });
+  }
+}
+
 /* ---------------- 6. De-esser (linked) ---------------- */
 
 export class DeEsser {
-  constructor(nCh, fs, { amount = 0.5, freq = 6500, thresholdDb = -8 } = {}) {
+  constructor(nCh, fs, { amount = 0.5, freq = 6500, thresholdDb = -5 } = {}) { // −5 dB: only harsh S sounds (−8 dB took 2.7 dB off all 4–12 kHz, docs/TUNING.md)
     this.a = amount; this.thr = thresholdDb; this.bp = new FilterChain([bq('bandpass', fs, freq, 1.4)], nCh);
     this.aA = coef(1, fs); this.aR = coef(60, fs); this.aE = coef(5, fs); this.eb = 0; this.ef = 0; this.cut = 0; this.latency = 0;
   }

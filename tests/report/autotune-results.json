@@ -1,0 +1,205 @@
+[
+ {
+  "id": "AT/SINE",
+  "name": "sine 450.0 Hz (+39 c from A) corrected",
+  "pass": true,
+  "measured": "440.00 Hz, -0.00 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/LEN",
+  "name": "length unchanged, sine 450 Hz",
+  "pass": true,
+  "measured": "96000/96000",
+  "threshold": "equal"
+ },
+ {
+  "id": "AT/SINE",
+  "name": "sine 300.0 Hz (+37 c from D) corrected",
+  "pass": true,
+  "measured": "293.66 Hz, -0.00 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/LEN",
+  "name": "length unchanged, sine 300 Hz",
+  "pass": true,
+  "measured": "96000/96000",
+  "threshold": "equal"
+ },
+ {
+  "id": "AT/SINE",
+  "name": "sine 200.6 Hz (+40 c from G) corrected",
+  "pass": true,
+  "measured": "196.00 Hz, 0.00 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/LEN",
+  "name": "length unchanged, sine 201 Hz",
+  "pass": true,
+  "measured": "96000/96000",
+  "threshold": "equal"
+ },
+ {
+  "id": "AT/SINE",
+  "name": "sine 512.8 Hz (-35 c from C) corrected",
+  "pass": true,
+  "measured": "523.25 Hz, -0.00 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/LEN",
+  "name": "length unchanged, sine 513 Hz",
+  "pass": true,
+  "measured": "96000/96000",
+  "threshold": "equal"
+ },
+ {
+  "id": "AT/SUNG",
+  "name": "sung A3 +30 c, hard tune",
+  "pass": true,
+  "measured": "220.00 Hz, -0.00 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/DETECT",
+  "name": "YIN detects the sung note",
+  "pass": true,
+  "measured": "99% voiced, mean error 0.71 cents",
+  "threshold": "> 80% voiced, < 5 cents"
+ },
+ {
+  "id": "AT/SWEEP",
+  "name": "sine sweep 220→440 Hz, hard tune: worst note of 13",
+  "pass": true,
+  "measured": "0.09 cents",
+  "threshold": "±5 cents, ≥ 10 notes"
+ },
+ {
+  "id": "AT/LEN",
+  "name": "sweep length unchanged",
+  "pass": true,
+  "measured": "288000/288000",
+  "threshold": "equal"
+ },
+ {
+  "id": "AT/VIB",
+  "name": "hard tune: centred on A3 and vibrato flattened",
+  "pass": true,
+  "measured": "mean -0.05 c, vibrato 27.9 → 1.0 c rms",
+  "threshold": "±5 c, < 35% of input vibrato"
+ },
+ {
+  "id": "AT/HUMANIZE",
+  "name": "humanize 100%: centred on A3 and vibrato kept",
+  "pass": true,
+  "measured": "mean -0.21 c, vibrato 27.9 → 26.2 c rms",
+  "threshold": "±5 c, > 70% of input vibrato"
+ },
+ {
+  "id": "AT/SCALE",
+  "name": "C major: C#4 +10 c snaps to D4",
+  "pass": true,
+  "measured": "62",
+  "threshold": "62"
+ },
+ {
+  "id": "AT/SCALE",
+  "name": "A minor: G#4 snaps to A4 or G4",
+  "pass": true,
+  "measured": "69",
+  "threshold": "67 or 69"
+ },
+ {
+  "id": "AT/REF",
+  "name": "reference A = 432 Hz: 437 Hz goes to 432 Hz",
+  "pass": true,
+  "measured": "432.00 Hz",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/AMOUNT",
+  "name": "amount 50%: 450 Hz moves half way to 440 Hz",
+  "pass": true,
+  "measured": "445.00 Hz (want 444.97)",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/RETUNE",
+  "name": "retune 300 ms: glides in, then lands",
+  "pass": true,
+  "measured": "first 0.1 s 26.8 c, later 0.38 c",
+  "threshold": "early > 15 c away, later ±5 c"
+ },
+ {
+  "id": "AT/KEY",
+  "name": "melody in G major detected",
+  "pass": true,
+  "measured": "G major (r 0.97)",
+  "threshold": "G major"
+ },
+ {
+  "id": "AT/KEY",
+  "name": "melody in A minor detected",
+  "pass": true,
+  "measured": "A minor (r 0.95)",
+  "threshold": "A minor"
+ },
+ {
+  "id": "AT/OCTAVE",
+  "name": "melody C4–C5 with /a/ vowel: no octave errors in detection",
+  "pass": true,
+  "measured": "1 of 941 voiced frames off by more than 50 cents",
+  "threshold": "< 2%"
+ },
+ {
+  "id": "AT/MELODY",
+  "name": "melody corrected: every note within ±5 cents of its own note (right octave)",
+  "pass": true,
+  "measured": "worst 0.01 cents",
+  "threshold": "±5 cents"
+ },
+ {
+  "id": "AT/FORMANT",
+  "name": "+4 semitones: pitch moves, formants stay (no chipmunk)",
+  "pass": true,
+  "measured": "pitch 189.0 Hz, envelope shift -0.25 st (a plain speed-up: 4.00 st)",
+  "threshold": "pitch ±5 c, envelope shift ≤ 1 semitone"
+ },
+ {
+  "id": "AT/UNVOICED",
+  "name": "unvoiced input (noise) passes through untouched",
+  "pass": true,
+  "measured": "max diff 0",
+  "threshold": "0"
+ },
+ {
+  "id": "AT/NULL",
+  "name": "amount 0 returns the input exactly",
+  "pass": true,
+  "measured": "max diff 0",
+  "threshold": "0"
+ },
+ {
+  "id": "AT/STREAM",
+  "name": "streamed in odd blocks equals whole-buffer result",
+  "pass": true,
+  "measured": "length 216000/216000, max diff 0.0e+0",
+  "threshold": "same length, < 1e-6"
+ },
+ {
+  "id": "AT/STEREO",
+  "name": "stereo: both channels corrected, balance kept",
+  "pass": true,
+  "measured": "R/L 0.500",
+  "threshold": "0.5 ± 0.01"
+ },
+ {
+  "id": "AT/SPEED",
+  "name": "faster than real time (analysis + render, 1 thread)",
+  "pass": true,
+  "measured": "47.6× real time",
+  "threshold": "> 2×"
+ }
+]

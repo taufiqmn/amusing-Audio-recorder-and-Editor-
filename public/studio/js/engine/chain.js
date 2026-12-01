@@ -1,5 +1,5 @@
 // The enhancement chain and the two-pass streaming pipeline.
-import { DCBlock, humNotch, Repair, Denoise, Spectral, toneEQ, DeEsser, Leveler, Compressor, Expander, TruePeakLimiter, Delay, FilterChain, bq, dbToGain, truePeak } from './stages.js';
+import { DCBlock, humNotch, Repair, Denoise, Spectral, toneEQ, PresenceAir, DeEsser, Leveler, Compressor, Expander, TruePeakLimiter, Delay, FilterChain, bq, dbToGain, truePeak } from './stages.js';
 import { Analyzer, BlendMeter, Naturalness } from './analyze.js';
 import { autoControls, presetControls, stageParams, DEFAULTS } from './presets.js';
 import { fft, sqrtHann } from './fft.js';
@@ -19,18 +19,24 @@ export class Chain {
     // Noise removal: log-MMSE spectral estimator (+ room echo + learned profile), then RNNoise for
     // non-stationary noise. Fast tier: RNNoise only.
     this.front = [];
-    if (full && (P.denoise > 0 || P.echo > 0 || noiseProfile)) { this.spectral = new Spectral(nCh, fs, { rt60: P.rt60, echo: P.echo, noiseProfile, noise: noiseProfile ? 1 : 0, mmse: P.denoise, echoFloorDb: -12 }); this.front.push(this.spectral); }
+    if (full && (P.denoise > 0 || P.echo > 0 || noiseProfile)) { this.spectral = new Spectral(nCh, fs, { rt60: P.rt60, echo: P.echo, noiseProfile, noise: noiseProfile ? 1 : 0, mmse: P.denoise, echoFloorDb: -12, background: noiseProfile ? null : P.background0, mmseFloorDb: P.mmseFloorDb }); this.front.push(this.spectral); }
     const rnAmt = full ? P.denoise * P.rnMix : P.denoise;
     if (Module && rnAmt > 0) { this.den = new Denoise(Module, nCh, rnAmt); this.front.push(this.den); }
     this.post = [];
-    this.post.push(toneEQ(nCh, fs, { hp: P.hp, warmthDb: P.warmthDb, mudDb: P.mudDb, presenceDb: P.presenceDb, airDb: P.airDb }));
+    this.post.push(toneEQ(nCh, fs, { hp: P.hp, warmthDb: P.warmthDb, mudDb: P.mudDb }));
+    // Presence and air comes after noise removal, so it lifts the voice and not the hiss that was there
+    if (P.presenceDb || P.airDb || P.exciter) { this.presence = new PresenceAir(nCh, fs, { presenceDb: P.presenceDb, airDb: P.airDb, exciter: P.exciter }); this.post.push(this.presence); }
     if (P.deess > 0) this.post.push(new DeEsser(nCh, fs, { amount: P.deess }));
     const ref = Math.max(-40, Math.min(-16, P.speechDb)); // speech level the dynamics stages work around
     if (full && P.level > 0) this.post.push(new Leveler(nCh, fs, { refDb: ref, amount: P.level }));
     if (P.compRatio > 1.05) this.post.push(new Compressor(nCh, fs, { thresholdDb: ref + 4, ratio: P.compRatio, attackMs: 15, releaseMs: 100 }));
-    if (P.gateDb > 0.5) this.post.push(new Expander(nCh, fs, { thresholdDb: ref - 26, rangeDb: P.gateDb, holdMs: 150, lookMs: 10 }));
+    if (P.gateDb > 0.5) this.post.push(new Expander(nCh, fs, { thresholdDb: ref - 26, rangeDb: P.gateDb, holdMs: P.gateHoldMs ?? 150, releaseMs: P.gateReleaseMs ?? 120, lookMs: 10 }));
     const preLat = this.pre.reduce((a, s) => a + s.latency, 0), denLat = this.front.reduce((a, s) => a + s.latency, 0), postLat = this.post.reduce((a, s) => a + s.latency, 0);
     this.frontDelay = new Delay(nCh, denLat);
+    // speech detector for Naturalness: nothing up to 3 dB over the average background, fully "speech" from
+    // 6 dB under the speech level (at least 4 dB between the two)
+    { const sp = isFinite(P.speechDb) ? P.speechDb : -26, lo = Math.min((isFinite(P.backgroundDb) ? P.backgroundDb : -67) + 3, sp - 10), hi = Math.max(lo + 4, sp - 6);
+      const k = (ms) => Math.exp(-1 / ((ms / 1000) * fs)); this.nat = { env: 0, act: 0, lo, hi, aE: k(10), aA: k(5), aR: k(P.natReleaseMs ?? 150) }; }
     this.latency = preLat + denLat + postLat;
     this.dryDelay = new Delay(nCh, this.latency);
     this.resDelay = new Delay(nCh, postLat);
@@ -43,6 +49,20 @@ export class Chain {
     // removed background = what went into noise removal minus what came out (time-aligned)
     const before = this.frontDelay.process(x);
     for (const s of this.front) { const r = s.process(x); x = r.speech || r; }
+    // Naturalness: blend the voice from before noise removal back in, only while someone is speaking (fast
+    // attack, slow release so word endings keep their own sound); pauses keep the full noise removal.
+    // Time-aligned with the denoised signal, so there is no comb filtering.
+    const nat = this.P.natural || 0;
+    if (nat > 0 && this.front.length) {
+      const n = x[0].length, w = new Float32Array(n), nc = before.length, A = this.nat;
+      for (let i = 0; i < n; i++) {
+        let e = 0; for (let c = 0; c < nc; c++) e += before[c][i] * before[c][i];
+        A.env = A.aE * A.env + (1 - A.aE) * (e / nc);
+        const t = Math.max(0, Math.min(1, (10 * Math.log10(A.env + 1e-20) - A.lo) / (A.hi - A.lo)));
+        A.act = t > A.act ? A.aA * A.act + (1 - A.aA) * t : A.aR * A.act + (1 - A.aR) * t; w[i] = nat * A.act;
+      }
+      x = x.map((y, c) => { const o = new Float32Array(n), b = before[c]; for (let i = 0; i < n; i++) o[i] = (1 - w[i]) * y[i] + w[i] * b[i]; return o; });
+    }
     const R = before.map((b, c) => { const o = new Float32Array(b.length), y = x[c]; for (let i = 0; i < b.length; i++) o[i] = b[i] - y[i]; return o; });
     for (const s of this.post) x = s.process(x);
     const Rraw = this.resDelay.process(R);
@@ -51,7 +71,7 @@ export class Chain {
   }
   free() { this.den?.free(); }
   /** The chain's purely linear filters (DC, hum notch, tone EQ) applied to x — the fair SI-SDR reference. */
-  linearRef(chs) { let y = chs.map((c) => Float32Array.from(c)); for (const s of [...this.pre.filter((s) => !(s instanceof Repair)), ...this.post.filter((s) => s instanceof FilterChain)]) y = s.process(y); return y; }
+  linearRef(chs) { let y = chs.map((c) => Float32Array.from(c)); for (const s of [...this.pre.filter((s) => !(s instanceof Repair)), ...this.post.filter((s) => s instanceof FilterChain), ...(this.presence ? [this.presence.linear] : [])]) y = s.process(y); return y; }
 }
 
 /** Feed an async block source through fn (which has a fixed `latency`) and trim so output length == input length. */
@@ -177,7 +197,7 @@ export async function enhance(opts) {
   const lat2 = Lo;
   const outL = outMeter.loudness();
   return {
-    analysis: A, controls, params: P, reasons, guard, strengthUsed: s, naturalness: N, stats,
+    analysis: A, controls, params: { ...P, background0: undefined }, reasons, guard, notes: P.notes, strengthUsed: s, naturalness: N, stats,
     before: { loudness: A.loudness, truePeakDb: A.truePeakDb }, after: { loudness: outL + (dual ? 10 * Math.log10(2) : 0), truePeakDb: 20 * Math.log10(tp + 1e-12) },
     outLoudnessPerChannelSet: outL, nonFinite, seconds: (Date.now() - t0) / 1000, duration: A.duration, latency: lat2,
   };

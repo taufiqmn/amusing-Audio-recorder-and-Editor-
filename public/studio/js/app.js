@@ -1,5 +1,6 @@
-import { PRESETS, DEFAULTS, presetControls } from './engine/presets.js';
+import { PRESETS, DEFAULTS, DEFAULT_PRESET, presetControls } from './engine/presets.js';
 import { zipBlobs, codecSupport, readHeader, StreamResampler, WavWriter } from './io/io.js';
+import { initAutotune } from './autotune-ui.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +18,7 @@ const kv = { get: (k) => idb('kv', 'readonly', (s) => s.get(k)).catch(() => unde
 
 /* ---------------- state ---------------- */
 const S = {
-  preset: 'auto', controls: { ...DEFAULTS }, out: { format: 'wav', bits: 24, kbps: 192, rate: 0, channels: 'auto', stems: false, autocut: false, naming: '{name}_enhanced.{ext}', workers: 0, keep: false },
+  preset: DEFAULT_PRESET, controls: presetControls(DEFAULT_PRESET), out: { format: 'wav', bits: 24, kbps: 192, rate: 0, channels: 'auto', stems: false, autocut: false, naming: '{name}_enhanced.{ext}', workers: 0, keep: false },
   user: {}, items: [], codecs: { opus: false, aac: false }, speed: {}, keys: null,
 };
 const defaultWorkers = () => Math.max(1, Math.min(Math.floor((navigator.hardwareConcurrency || 4) / 2), navigator.deviceMemory ? Math.max(1, Math.floor(navigator.deviceMemory / 2)) : 4));
@@ -27,9 +28,12 @@ function toast(m, ms = 4500) { const t = $('#toast'); t.textContent = m; t.hidde
 const announce = (m) => { $('#sr').textContent = m; };
 
 /* ---------------- routing ---------------- */
+const PAGES = ['enhance', 'convert', 'mic', 'autotune'];
+let atUI = null;
 function route() {
-  const tab = (location.hash || '#enhance').slice(1); const t = ['enhance', 'convert', 'mic'].includes(tab) ? tab : 'enhance';
-  for (const p of ['enhance', 'convert', 'mic']) $('#page-' + p).hidden = p !== t;
+  const tab = (location.hash || '#enhance').slice(1); const t = PAGES.includes(tab) ? tab : 'enhance';
+  for (const p of PAGES) $('#page-' + p).hidden = p !== t;
+  if (t === 'autotune') atUI?.onShow();
   $$('.tab[data-tab]').forEach((a) => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 addEventListener('hashchange', route);
@@ -39,7 +43,9 @@ const SLIDERS = [
   ['noise', 'Noise removal', 'Removes hiss, hum, fans and street noise. Lower it if the voice starts to sound thin.'],
   ['echo', 'Echo and room removal', 'Reduces the hollow sound of a big or empty room.'],
   ['background', 'Background level', 'How much of the original room sound stays, for a natural feel. 0 = silent pauses.'],
-  ['clarity', 'Clarity', 'Adds presence and air so words are easy to understand. Never boosts hiss on dull recordings.'],
+  ['natural', 'Naturalness', 'Blends your voice from before noise removal back in while you speak. Higher sounds more like you; pauses stay clean.'],
+  ['clarity', 'Presence and air', 'Lifts 2–5 kHz and adds gentle air on top, after noise removal, so words sound crisp. The air part is skipped on dull, phone-like recordings.'],
+  ['exciter', 'Exciter (optional)', 'Adds sparkle to dull or cheap microphones by creating gentle upper harmonics. Keep it low; 0 = off.'],
   ['warmth', 'Warmth', 'Adds body like a large studio microphone and removes boxiness.'],
   ['deess', 'De-esser', 'Softens sharp S and SH sounds.'],
   ['evening', 'Volume evening', 'Brings quiet and loud phrases closer together and quiets the gaps between them.'],
@@ -271,6 +277,7 @@ function doneHtml(it) {
   const lines = [];
   if (r.reasons?.length) lines.push(`Auto chose these settings because ${r.reasons.join('; ')}.`);
   for (const g of r.guard || []) lines.push(g);
+  for (const n of r.notes || []) lines.push(n);
   if (it.result.cuts) lines.push(`Shortened ${it.result.cuts.cuts} long pauses (${it.result.cuts.removedSec.toFixed(1)} s removed).`);
   if (it.verify && !it.verify.ok) lines.push('⚠ ' + it.verify.notes.join(' '));
   if (it.kind === 'convert' && r.gainDb) lines.push(`Loudness changed by ${r.gainDb > 0 ? '+' : ''}${r.gainDb.toFixed(1)} dB.`);
@@ -390,7 +397,7 @@ for (const [id, kind] of [['#dropEnh', 'enhance'], ['#dropConv', 'convert']]) {
   z.addEventListener('drop', async (e) => { e.preventDefault(); z.classList.remove('over'); addFiles(await filesFromDrop(e.dataTransfer), kind); });
 }
 document.addEventListener('dragover', (e) => e.preventDefault());
-document.addEventListener('drop', async (e) => { if (e.target.closest('.drop')) return; e.preventDefault(); const t = (location.hash || '#enhance').slice(1); if (t === 'mic') return; addFiles(await filesFromDrop(e.dataTransfer), t); });
+document.addEventListener('drop', async (e) => { if (e.target.closest('.drop')) return; e.preventDefault(); const t = (location.hash || '#enhance').slice(1); if (t === 'mic') return; if (t === 'autotune') { const f = [...(e.dataTransfer.files || [])][0]; if (f) atUI?.load(f); return; } addFiles(await filesFromDrop(e.dataTransfer), t === 'convert' ? 'convert' : 'enhance'); });
 async function filesFromDrop(dt) {
   const items = [...(dt.items || [])].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
   if (!items.length) return [...(dt.files || [])];
@@ -499,7 +506,7 @@ export function micAdvice(a) {
   const far = a.rt60 > 0.4 && lvl < -30; if (far) add(false, 'You may be too far from the microphone', 'Sit about a hand-span (15–20 cm) from the microphone for a close, warm sound.');
   else if (a.speechFraction >= 0.1) add(true, 'Distance looks right', 'You sound close enough to the microphone.');
   if (a.bandwidthHz && a.bandwidthHz < 5500) add(false, 'Narrow, phone-like sound', 'This microphone or connection cuts the treble. A USB or wired headset microphone will sound much fuller.');
-  const preset = a.bandwidthHz && a.bandwidthHz < 5500 ? 'phone' : a.rt60 > 0.6 ? 'lecture' : 'podcast';
+  const preset = a.bandwidthHz && a.bandwidthHz < 5500 ? 'phone' : a.rt60 > 0.6 ? 'lecture' : a.noiseFloorDb > -48 ? 'podcast' : 'natural';
   return { items, preset };
 }
 function showMicReport(a) {
@@ -527,13 +534,13 @@ $('#recBtn').addEventListener('click', async () => {
 
 /* ---------------- keyboard shortcuts (customisable) ---------------- */
 const ACTIONS = {
-  open: ['Add files', 'o', () => { pickKind = (location.hash || '#enhance').slice(1) === 'convert' ? 'convert' : 'enhance'; $('#pickFiles').click(); }],
+  open: ['Add files', 'o', () => { if (location.hash === '#autotune') { $('#atFile').click(); return; } pickKind = (location.hash || '#enhance').slice(1) === 'convert' ? 'convert' : 'enhance'; $('#pickFiles').click(); }],
   folder: ['Add a folder', 'f', () => { pickKind = (location.hash || '#enhance').slice(1) === 'convert' ? 'convert' : 'enhance'; $('#pickDir').click(); }],
-  play: ['Play or pause the latest result', 'p', () => S.lastDone?.player?.playPause()],
-  ab: ['Switch original / enhanced', 'b', () => S.lastDone?.player?.toggle()],
+  play: ['Play or pause the latest result', 'p', () => (location.hash === '#autotune' ? $('#atPlay').click() : S.lastDone?.player?.playPause())],
+  ab: ['Switch original / enhanced (or corrected)', 'b', () => { if (location.hash === '#autotune') { const b = $('[data-atab][aria-checked="false"]'); if (b && !b.disabled) b.click(); return; } S.lastDone?.player?.toggle(); }],
   zip: ['Download all as ZIP', 'z', () => zipKind((location.hash || '#enhance').slice(1) === 'convert' ? 'convert' : 'enhance')],
   clear: ['Clear finished files', 'c', () => $('#clearDone').click()],
-  enhance: ['Go to Enhance', '1', () => (location.hash = '#enhance')], convert: ['Go to Convert', '2', () => (location.hash = '#convert')], mic: ['Go to Mic Check', '3', () => (location.hash = '#mic')],
+  enhance: ['Go to Enhance', '1', () => (location.hash = '#enhance')], convert: ['Go to Convert', '2', () => (location.hash = '#convert')], mic: ['Go to Mic Check', '3', () => (location.hash = '#mic')], autotune: ['Go to Autotune', '4', () => (location.hash = '#autotune')],
   help: ['Show shortcuts', '?', () => openKeys()],
 };
 const keyOf = (a) => S.keys?.[a] ?? ACTIONS[a][1];
@@ -562,13 +569,14 @@ function sheet() { // phone bottom sheet for the settings panel
 
 async function init() {
   S.codecs = await codecSupport();
-  const st = await kv.get('settings'); if (st) { S.preset = st.preset || 'auto'; Object.assign(S.controls, st.controls || {}); Object.assign(S.out, st.out || {}); S.user = st.user || {}; $('#adv').open = !!st.advOpen; }
+  const st = await kv.get('settings'); if (st) { S.preset = st.preset || DEFAULT_PRESET; S.controls = { ...DEFAULTS, ...(st.controls || {}) }; Object.assign(S.out, st.out || {}); S.user = st.user || {}; $('#adv').open = !!st.advOpen; }
   $('#adv').addEventListener('toggle', saveSettings);
   S.speed = (await kv.get('speed')) || {}; S.keys = (await kv.get('keys')) || null;
   formatOptions($('#fmt')); formatOptions($('#cv-fmt'));
   if (![...$('#fmt').options].some((o) => o.value === S.out.format)) S.out.format = 'wav';
   const ws = $('#workers'); const max = Math.max(4, navigator.hardwareConcurrency || 4); ws.innerHTML = `<option value="0">Automatic (${defaultWorkers()})</option>` + Array.from({ length: max }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
   $('#cv-note').textContent = hiddenFormatNote();
+  atUI = initAutotune({ toast, announce, codecs: S.codecs, download, FORMAT_LABEL, EXT });
   buildControls(); route(); net(); showSpeed(); sheet();
   document.addEventListener('input', sheet);
   if (!(await kv.get('guideDone'))) $('#guide').hidden = false;

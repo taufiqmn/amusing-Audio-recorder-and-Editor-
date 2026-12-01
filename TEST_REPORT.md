@@ -1,5 +1,27 @@
 # Test report
 
+## 2.1.0 (Natural voice + Autotune), run 2026-11-30
+
+**Environment:** Intel Xeon @ 2.1–2.3 GHz, 2 cores, Node v22.23.5, Chromium 1243 (Playwright), Linux. Real-speech clips from `tests/get-samples.sh` (see `docs/TUNING.md`).
+
+| Suite | Passed |
+|---|---|
+| Autotune engine (`tests/autotune.test.mjs`): ±5 cents on detuned sines, a sweep and a sung note; vibrato, humanize, amount, retune, reference pitch, key detection, octave errors, formants, streaming, stereo, pass-through, speed | 29/29 |
+| Voice quality (`tests/voice-quality.test.mjs`): tracker fix, auto-skip, echo skip, jitter, crispness, tails, Naturalness, Presence and air, exciter aliasing, de-esser | 21/21 |
+| Studio engine (`tests/studio-engine.test.mjs`) | 62/68 (the same 6 known failures as 2.0.0, listed below; no new failure) |
+| Editor and I/O unit tests (`dsp`, `enhance`, `encoders`, `engine`, `studio-io`) | all pass |
+| Browser: new features (`tests/e2e_autotune.py`): `/`, `/classic.html` and `/studio/` with no console errors and no CSP violations; editor Natural voice; timeline → Autotune → timeline with undo; MP3 and WAV input; MP3/FLAC/WAV download keeps 44.1 kHz and the length; phone layout | 25/25 |
+| Browser regression: classic editor with simulated microphone (`tests/e2e_browser.py`) | 28/28 |
+| Browser regression: Studio incl. Mic Check and axe-core on all four pages (`tests/e2e_studio.py`) | 38/38 |
+
+Autotune speed: about 30–48× real time on one thread (analysis + render). Before/after voice measurements: `tests/report/ab-voice.md`, summary in `docs/TUNING.md`. Screenshots: `tests/report/screens/autotune-*.png`, `editor-*.png`, `studio-enhance-natural.png`, `spectrogram-*.png`.
+
+Not verified here: listening tests (no human listener), Firefox and Safari, and the Vercel production deployment (no deploy access from the build environment).
+
+---
+
+## 2.0.0 report (unchanged below)
+
 Generated 2026-11-18 10:36 UTC from the result files in `tests/report/`.
 
 **Environment:** Intel(R) Xeon(R) Processor @ 2.10GHz, 1 cores, Node v22.23.4, Chromium 1243 (Playwright), Linux. Commit `uncommitted`.

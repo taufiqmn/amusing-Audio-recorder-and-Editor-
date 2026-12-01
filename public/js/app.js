@@ -3,7 +3,7 @@ import { WaveformView, fmtTime, BUCKET } from './waveform.js';
 import { Player } from './player.js';
 import { Recorder, looksLikeBluetooth } from './recorder.js';
 import { Storage } from './storage.js';
-import { PRESETS, LOUDNESS_TARGETS } from './presets.js';
+import { PRESETS, LOUDNESS_TARGETS, DEFAULT_PRESET } from './presets.js';
 import { resample } from './dsp.js';
 
 const $ = (id) => document.getElementById(id);
@@ -26,7 +26,7 @@ const state = {
   preview: null, enhancing: null, exporting: null,
   settings: {
     punchMode: 'replace-end', preroll: true, latencyMs: null, browserDsp: false, deviceId: '',
-    preset: 'podcast', params: { ...PRESETS.podcast, intensity: 1 },
+    preset: DEFAULT_PRESET, params: { ...PRESETS[DEFAULT_PRESET], intensity: 1 },
     fmt: 'wav', bits: 24, kbps: { mp3: 192, opus: 96 }, rate: 0, channels: 1, follow: true,
   },
   name: 'Untitled recording',
@@ -392,8 +392,9 @@ const SLIDERS = [
   { key: 'hp', label: 'Rumble filter', min: 0, max: 150, step: 5, fmt: (v) => (v ? `${v} Hz` : 'Off') },
   { key: 'warmth', label: 'Warmth', min: -6, max: 6, step: 0.5, fmt: (v) => (v > 0 ? '+' : '') + v + ' dB' },
   { key: 'mud', label: 'Boxiness cut', min: -8, max: 2, step: 0.5, fmt: (v) => (v > 0 ? '+' : '') + v + ' dB' },
-  { key: 'presence', label: 'Clarity', min: -4, max: 8, step: 0.5, fmt: (v) => (v > 0 ? '+' : '') + v + ' dB' },
-  { key: 'air', label: 'Air', min: -4, max: 8, step: 0.5, fmt: (v) => (v > 0 ? '+' : '') + v + ' dB' },
+  { key: 'presenceAir', label: 'Presence and air', min: 0, max: 1, step: 0.05, fmt: (v) => Math.round(v * 100) + '%' },
+  { key: 'exciter', label: 'Exciter (sparkle)', min: 0, max: 1, step: 0.05, fmt: (v) => (v ? Math.round(v * 100) + '%' : 'Off') },
+  { key: 'naturalness', label: 'Naturalness', min: 0, max: 1, step: 0.05, fmt: (v) => Math.round(v * 100) + '%' },
   { key: 'compRatio', label: 'Evenness', min: 1, max: 8, step: 0.5, fmt: (v) => (v <= 1 ? 'Off' : v + ':1') },
 ];
 
@@ -430,8 +431,8 @@ function syncEnhanceUI() {
   if (![...$('target').options].some((o) => +o.value === p.target)) $('target').value = '-16';
   $('intensity').value = Math.round((p.intensity ?? 1) * 100); $('intensityOut').textContent = $('intensity').value + '%';
   document.querySelectorAll('#sliders input').forEach((inp) => {
-    const s = SLIDERS.find((x) => x.key === inp.dataset.key); inp.value = p[s.key];
-    inp.previousElementSibling.querySelector('output').textContent = s.fmt(+p[s.key]);
+    const s = SLIDERS.find((x) => x.key === inp.dataset.key); const v = p[s.key] ?? 0; inp.value = v;
+    inp.previousElementSibling.querySelector('output').textContent = s.fmt(+v);
   });
 }
 function choosePreset(key) {

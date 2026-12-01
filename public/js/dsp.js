@@ -397,3 +397,51 @@ export function quantize(x, bits, dither = true, seed = 12345) {
   }
   return out;
 }
+
+/**
+ * Presence and air (applied after noise removal): a broad presence lift centred at 3.2 kHz (Q 0.7, about
+ * 2–5 kHz), a gentle 9 kHz air shelf and an optional harmonic exciter. The exciter squares the 2.5–9 kHz
+ * band, normalised by its own level, and keeps what lands above 5 kHz: new upper harmonics for consonants
+ * that noise removal or a dull microphone took away. Squaring only makes 2nd-order products (≤ 18 kHz),
+ * so nothing aliases at 44.1/48 kHz. Same design as the Studio stage (public/studio/js/engine/stages.js).
+ */
+export function presenceAir(x, fs, { presenceDb = 0, airDb = 0, exciter = 0 } = {}) {
+  let y = Float32Array.from(x);
+  if (presenceDb) y = filter(y, 'peaking', fs, 3200, 0.7, presenceDb);
+  if (airDb && fs > 24000) y = filter(y, 'highshelf', fs, 9000, 0.6, airDb);
+  const ex = Math.max(0, Math.min(1, exciter));
+  if (ex > 0) {
+    let b = filter(x, 'highpass', fs, 2500, 0.7); b = filter(filter(b, 'lowpass', fs, Math.min(9000, fs * 0.2), 0.7), 'lowpass', fs, Math.min(9000, fs * 0.2), 0.7);
+    const h = new Float32Array(x.length); const aE = coef(8, fs); let e = 0;
+    for (let i = 0; i < x.length; i++) { const v = b[i]; e = aE * e + (1 - aE) * v * v; h[i] = (v * v) / Math.sqrt(e + 1e-14); }
+    let hh = filter(filter(h, 'highpass', fs, 5000, 0.7), 'highpass', fs, 5000, 0.7); hh = filter(hh, 'lowpass', fs, Math.min(16000, fs * 0.45), 0.7);
+    const g = 0.6 * ex; for (let i = 0; i < y.length; i++) y[i] += g * hh[i];
+  }
+  return y;
+}
+
+/**
+ * Blind reverberation-time estimate (seconds) from the decay slopes of a 10 ms energy envelope.
+ * Same method as the Studio analyser (public/studio/js/engine/analyze.js).
+ */
+export function estimateRT60(x, fs) {
+  const env = Array.from(rmsWindowsDb(x, fs, 10).db);
+  const sorted = Float32Array.from(env).sort(); const floorDb = sorted[Math.floor(sorted.length * 0.1)] ?? -120;
+  const slopes = [];
+  for (let i = 5; i < env.length - 5; i++) {
+    const v = env[i]; if (v < floorDb + 25) continue;
+    let isMax = true; for (let j = i - 5; j <= i + 5; j++) if (env[j] > v) { isMax = false; break; }
+    if (!isMax) continue;
+    let j = i, low = v; while (j + 1 < env.length && j - i < 150 && env[j + 1] < low + 1) { j++; low = Math.min(low, env[j]); }
+    if (v - low < 20) continue;
+    const xs = [], ys = [];
+    for (let k = i; k <= j; k++) { const d = v - env[k]; if (d >= 5 && d <= 25) { xs.push((k - i) * 0.01); ys.push(env[k]); } }
+    if (xs.length < 3) continue;
+    const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+    let num = 0, den = 0; for (let k = 0; k < xs.length; k++) { num += (xs[k] - mx) * (ys[k] - my); den += (xs[k] - mx) ** 2; }
+    const slope = num / (den || 1); if (slope < -1) slopes.push(-60 / slope);
+    i = j;
+  }
+  if (!slopes.length) return 0.2;
+  slopes.sort((a, b) => a - b); return slopes[Math.floor(slopes.length * 0.5)];
+}

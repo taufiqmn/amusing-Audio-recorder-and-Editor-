@@ -12,7 +12,9 @@ The home page (`public/index.html`) is a **timeline editor**: audio lives on a t
 - **Shortcuts are customizable**: click *Shortcuts* in the header, pick an action, press the new keys. Saved in the browser; works on any keyboard layout (keys are matched by physical position).
 - **Enhance** (AI noise removal, presets, loudness) with an original/enhanced switch (**B**), and **Export** to WAV, FLAC, MP3 or Opus.
 
-- **Enhance Studio** at `/studio/`: bulk enhance (folders, presets, Auto, A/B, spectrograms, stems, ZIP), Convert (WAV, FLAC, MP3, M4A, Opus, OGG, video audio extraction) and Mic Check. It has its own engine in `public/studio/` and a strict Content-Security-Policy.
+- **Enhance Studio** at `/studio/`: bulk enhance (folders, presets, Auto, A/B, spectrograms, stems, ZIP), Convert (WAV, FLAC, MP3, M4A, Opus, OGG, video audio extraction), Mic Check and **Autotune**. It has its own engine in `public/studio/` and a strict Content-Security-Policy.
+- **Autotune** (header button): opens `/studio/#autotune` in a new tab with your timeline. Correct the pitch, then *Send to timeline* puts the result back (Ctrl+Z undoes it).
+- Enhance defaults to **Natural voice**. *Naturalness* blends your own voice back in while you speak; *Presence and air* (+ optional *Exciter*) adds crispness after noise removal. Quiet recordings skip noise removal automatically.
 
 The original single-waveform editor is still available at `/classic` (`public/classic.html`). It shares `public/js/` with the timeline editor.
 
@@ -31,13 +33,15 @@ A free, private audio workshop that runs entirely in the browser. Nothing is upl
 
 **Convert** (`/studio/#convert`). Change format, sample rate or channels without enhancing; extract audio from video; optionally normalize loudness, trim silence and add title, artist and cover art.
 
+**Autotune** (`/studio/#autotune`). Pitch correction for a solo vocal: key and scale (with auto-detect), retune speed from natural to instant "hard tune", amount, humanize (keeps vibrato), reference pitch (A = 440 Hz by default), a graph of detected vs corrected pitch, original/corrected switch, undo, and download as WAV, FLAC, MP3 or Opus. Formants are preserved (TD-PSOLA), so voices don't turn chipmunk; sample rate and length are unchanged. Works best on a dry, solo vocal.
+
 **Mic Check** (`/studio/#mic`). Speak for 15 seconds and get plain advice on level, background noise, hum, room echo and distance, plus the best preset for your setup. The same page records a take and enhances it in one step (with undo back to the original).
 
 ### Presets
-Auto · Podcast · Interview · YouTube narration · Lecture or classroom · Audiobook · Phone or Zoom call · Singing or vocal · Music-friendly · Custom. Save your own, rename by saving under a new name, and export or import them as JSON.
+Auto · Natural voice (default) · Podcast · Interview · YouTube narration · Lecture or classroom · Audiobook · Phone or Zoom call · Singing or vocal · Music-friendly · Custom. Save your own, rename by saving under a new name, and export or import them as JSON.
 
 ### Controls (all free)
-Overall strength (0 % = untouched), noise removal, echo and room removal, background level, clarity, warmth, de-esser, volume evening, loudness target (LUFS), true-peak ceiling, quality tier (Standard or Fast), output format, bit depth, bitrate, sample rate, channels, file-name template (`{name}_enhanced.{ext}`), files processed at once, and "keep files" so the queue resumes after a reload.
+Overall strength (0 % = untouched), noise removal, echo and room removal, background level, naturalness, presence and air, exciter, warmth, de-esser, volume evening, loudness target (LUFS), true-peak ceiling, quality tier (Standard or Fast), output format, bit depth, bitrate, sample rate, channels, file-name template (`{name}_enhanced.{ext}`), files processed at once, and "keep files" so the queue resumes after a reload.
 
 ### Formats
 | | Formats |
@@ -46,7 +50,7 @@ Overall strength (0 % = untouched), noise removal, echo and room removal, backgr
 | Out | WAV 16/24/32-bit float, FLAC 16/24-bit, MP3 128–320 kbps, AAC in M4A, Opus, OGG (Opus codec) |
 
 ## Keyboard shortcuts (Studio; change them with the ⌨ button)
-`O` add files · `F` add a folder · `P` play/pause the latest result · `B` original/enhanced · `Z` download all as ZIP · `C` clear finished · `1` `2` `3` switch mode · `?` show shortcuts. The editor's own shortcuts are listed under `?` on its page.
+`O` add files · `F` add a folder · `P` play/pause the latest result · `B` original/enhanced (or corrected) · `Z` download all as ZIP · `C` clear finished · `1` `2` `3` `4` switch mode · `?` show shortcuts. The editor's own shortcuts are listed under `?` on its page.
 
 ## Browser support
 Tested automatically in Chromium (Chrome, Edge). Behaviour elsewhere follows from the features each browser exposes:
@@ -70,6 +74,7 @@ npm run serve            # http://localhost:8080 (the microphone needs localhost
 npm test                 # unit + objective audio checks (needs ffmpeg; about 6 minutes)
 npm run test:e2e         # browser tests, editor + Studio (needs Python Playwright + Chromium)
 npm run test:long        # 10-minute and 1-hour memory and speed test
+npm run test:ab          # before/after voice measurements (see docs/TUNING.md)
 ```
 Results are written to `tests/report/`. `TEST_REPORT.md` summarises them; `tests/report/listen.html` lets you compare before and after by ear.
 

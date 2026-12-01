@@ -100,14 +100,17 @@ export class Analyzer {
     const pct = (p) => (sorted.length ? sorted[Math.floor(p * (sorted.length - 1))] : -120);
     const floor = pct(0.1), loud90 = pct(0.9);
     const speechFrames = this.frames.filter((v) => v > floor + 15);
+    // average level of the background (every 50 ms frame within 10 dB of the floor, energy mean)
+    const bgF = this.frames.filter((v) => v <= floor + 10); const backgroundDb = bgF.length ? 10 * Math.log10(bgF.reduce((a, v) => a + Math.pow(10, v / 10), 0) / bgF.length) : floor;
     // speech level: energy average of frames well above the floor; with steady loud noise (hum, fan)
     // few frames clear that bar, so fall back to the 90th-percentile level
     const speechDb = speechFrames.length >= 0.05 * this.frames.length ? 10 * Math.log10(speechFrames.reduce((a, v) => a + Math.pow(10, v / 10), 0) / speechFrames.length) : loud90;
     // spectra of loud vs quiet frames
-    const sp = new Float64Array(this.N / 2 + 1), qu = new Float64Array(this.N / 2 + 1); let ns = 0, nq = 0;
+    const sp = new Float64Array(this.N / 2 + 1), qu = new Float64Array(this.N / 2 + 1), bg = new Float64Array(this.N / 2 + 1); let ns = 0, nq = 0, nb = 0;
     for (const [b, s] of this.buckets) {
       if (b >= floor + 12) { for (let k = 0; k < sp.length; k++) sp[k] += s.p[k]; ns += s.n; }
       else if (b <= floor + 4) { for (let k = 0; k < qu.length; k++) qu[k] += s.p[k]; nq += s.n; }
+      if (b <= floor + 10) { for (let k = 0; k < bg.length; k++) bg[k] += s.p[k]; nb += s.n; }
     }
     const binHz = fs / this.N; let bandwidth = 0;
     if (ns) {
@@ -129,13 +132,21 @@ export class Analyzer {
       const s50 = score(50), s60 = score(60);
       if (Math.max(s50, s60) > 9) { hum = s50 > s60 ? 50 : 60; humDb = Math.max(s50, s60); }
     }
+    // average power spectrum of the background (every frame within 10 dB of the floor, so fluctuating noise
+    // counts with its louder moments), on the scale of the spectral denoiser (N = 1024, sqrt-Hann).
+    // Used to cap the denoiser's running noise estimate so it cannot climb into the voice.
+    let noiseSpectrum = null;
+    if (nb) {
+      const K = 513, r = this.N / 1024, scale = 512 / (this.N * 0.375); noiseSpectrum = new Float64Array(K);
+      for (let k = 0; k < K; k++) { let s = 0, c = 0; for (let j = Math.max(0, k * r - r / 2); j < Math.min(qu.length, k * r + r / 2); j++) { s += bg[j]; c++; } noiseSpectrum[k] = (s / Math.max(1, c) / nb) * scale; }
+    }
     const dualMono = this.nCh === 2 && this.sD <= 1e-6 * (this.sLL + this.sRR + 1e-20);
     const balanceDb = this.nCh === 2 ? 10 * Math.log10((this.sLL + 1e-20) / (this.sRR + 1e-20)) : 0;
     return {
       duration: this.n / fs, loudness: this.meter.loudness(), truePeakDb: 20 * Math.log10(this.tp + 1e-12), peakDb: 20 * Math.log10(this.peak + 1e-12),
-      noiseFloorDb: floor, speechDb, loud90Db: loud90, snrDb: speechDb - floor, speechFraction: speechFrames.length / Math.max(1, this.frames.length),
+      noiseFloorDb: floor, backgroundDb, speechDb, loud90Db: loud90, snrDb: speechDb - floor, speechFraction: speechFrames.length / Math.max(1, this.frames.length),
       bandwidthHz: Math.round(bandwidth), tiltDbPerOct: tilt, clipping: this.clips, clipLevel: this.clipLevel, dc: Array.from(this.dc, (v) => v / Math.max(1, this.n)),
-      humHz: hum, humDb, rt60: estimateRT60(this.env, floor), dualMono, balanceDb, channels: this.nCh,
+      humHz: hum, humDb, rt60: estimateRT60(this.env, floor), dualMono, balanceDb, channels: this.nCh, noiseSpectrum,
     };
   }
 }

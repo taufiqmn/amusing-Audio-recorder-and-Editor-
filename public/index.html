@@ -39,6 +39,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .brand small{display:block;font:500 .72rem Inter;color:var(--muted);letter-spacing:.02em}
 .hdr-actions{display:flex;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:.18s;white-space:nowrap}
+a.btn{color:inherit;text-decoration:none}
 .btn:hover:not(:disabled){background:rgba(255,255,255,.12);transform:translateY(-1px)}
 .btn:disabled{opacity:.38;cursor:not-allowed}
 .btn.primary{background:var(--grad);border:0;box-shadow:0 10px 30px -10px var(--a2)}
@@ -165,6 +166,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:0 16px 30px
   </div>
   <div class="hdr-actions">
     <a class="btn" id="studioLink" href="studio/#enhance" title="Bulk enhance, convert and mic check"><i data-i="wand"></i><span>Enhance Studio</span></a>
+    <a class="btn" id="autotuneLink" href="studio/#autotune" target="_blank" rel="noopener" title="Pitch correction for singing (opens in a new tab; your timeline goes with it)"><i data-i="note"></i><span>Autotune</span></a>
     <button class="btn" id="keysBtn" title="Keyboard shortcuts"><i data-i="keyboard"></i><span>Shortcuts</span></button>
     <button class="btn" id="importBtn"><i data-i="upload"></i><span>Import</span></button>
     <button class="btn primary" id="exportBtn" disabled><i data-i="download"></i><span>Export</span></button>
@@ -255,6 +257,9 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:0 16px 30px
         <label class="ctl">Preset<select id="preset"></select></label>
         <label class="ctl">Loudness target<select id="target"></select></label>
         <label class="ctl"><span>Strength <output id="strOut">100%</output></span><input type="range" id="strength" min="0" max="1" step="0.05" value="1"></label>
+        <label class="ctl" title="Blends your voice from before noise removal back in while you speak. Higher sounds more like you; pauses stay clean."><span>Naturalness <output id="natOut">40%</output></span><input type="range" id="naturalness" min="0" max="1" step="0.05" value="0.4"></label>
+        <label class="ctl" title="Lifts 2–5 kHz and adds gentle air on top, after noise removal, so words sound crisp."><span>Presence and air <output id="paOut">50%</output></span><input type="range" id="presenceAir" min="0" max="1" step="0.05" value="0.5"></label>
+        <label class="ctl" title="Optional harmonic exciter: adds sparkle to dull or cheap microphones. Keep it low."><span>Exciter <output id="exOut">20%</output></span><input type="range" id="exciter" min="0" max="1" step="0.05" value="0.2"></label>
       </div>
       <div class="row" style="margin-top:16px">
         <button class="btn primary" id="enhBtn" disabled><i data-i="wand"></i>Preview enhanced</button>
@@ -324,7 +329,8 @@ const ICONS = {
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/>', zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
   fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-  cursor:'<path d="M5 3l14 7-6 2-2 6z"/>', check:'<path d="M5 12l5 5 9-10"/>', keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', wand:'<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>', split:'<path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'
+  cursor:'<path d="M5 3l14 7-6 2-2 6z"/>', check:'<path d="M5 12l5 5 9-10"/>', keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', wand:'<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>', split:'<path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+  note:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 };
 const FILLED = k => k==='play'||k==='pause'||k==='stop';
 document.querySelectorAll('i[data-i]').forEach(el=>{
@@ -672,13 +678,16 @@ let PRESETS={},enhW=null,expW=null,enhJob=null,expJob=null;
 S.preview=null;S.ab=true;
 (async()=>{try{PRESETS=(await import('./js/presets.js')).PRESETS}catch(e){PRESETS={podcast:{name:'Podcast',hp:80,denoise:1,gate:10,deess:.5,warmth:1.5,mud:-2.5,presence:2.5,air:2,compThr:-14,compRatio:3,target:-16,ceiling:-1.5}}}
   const sel=$('#preset');for(const k in PRESETS){const o=document.createElement('option');o.value=k;o.textContent=PRESETS[k].name;sel.appendChild(o)}
-  sel.value=PRESETS.podcast?'podcast':Object.keys(PRESETS)[0];presetChanged()})();
+  sel.value=PRESETS.natural?'natural':PRESETS.podcast?'podcast':Object.keys(PRESETS)[0];presetChanged()})();
 for(const [v,l] of TARGETS){const o=document.createElement('option');o.value=v;o.textContent=l;$('#target').appendChild(o)}
-function presetChanged(){const p=PRESETS[$('#preset').value];if(p){$('#target').value=String(p.target);if($('#target').value!==String(p.target)){const o=document.createElement('option');o.value=p.target;o.textContent=p.target+' LUFS';$('#target').appendChild(o);$('#target').value=String(p.target)}}}
+const pct=v=>Math.round(v*100)+'%';
+function setSlider(id,out,v){$('#'+id).value=String(v);$('#'+out).textContent=id==='exciter'&&!+v?'Off':pct(+v)}
+function presetChanged(){const p=PRESETS[$('#preset').value];if(p){setSlider('naturalness','natOut',p.naturalness??0);setSlider('presenceAir','paOut',p.presenceAir??0);setSlider('exciter','exOut',p.exciter??0);$('#target').value=String(p.target);if($('#target').value!==String(p.target)){const o=document.createElement('option');o.value=p.target;o.textContent=p.target+' LUFS';$('#target').appendChild(o);$('#target').value=String(p.target)}}}
 $('#preset').onchange=()=>{presetChanged();dropPreview()};
 $('#target').onchange=dropPreview;
 $('#strength').oninput=e=>{$('#strOut').textContent=Math.round(e.target.value*100)+'%'};
 $('#strength').onchange=dropPreview;
+for(const [id,out] of [['naturalness','natOut'],['presenceAir','paOut'],['exciter','exOut']]){$('#'+id).oninput=e=>setSlider(id,out,e.target.value);$('#'+id).onchange=dropPreview}
 
 function mixMono(){const {out,sr,n}=renderMix(),m=new Float32Array(n);for(const c of out)for(let i=0;i<n;i++)m[i]+=c[i]/out.length;return {m,sr}}
 function bar(id,f){const el=$(id);el.hidden=false;el.firstElementChild.style.width=Math.round(f*100)+'%'}
@@ -695,7 +704,7 @@ $('#abEnh').onclick=()=>setAB(true);$('#abOrig').onclick=()=>setAB(false);
 
 $('#enhBtn').onclick=()=>{
   if(!S.clips.length||enhJob||R.active)return;pausePlayback();
-  const {m,sr}=mixMono(),id=Date.now(),params={...PRESETS[$('#preset').value],target:+$('#target').value,intensity:+$('#strength').value};
+  const {m,sr}=mixMono(),id=Date.now(),params={...PRESETS[$('#preset').value],target:+$('#target').value,intensity:+$('#strength').value,naturalness:+$('#naturalness').value,presenceAir:+$('#presenceAir').value,exciter:+$('#exciter').value};
   enhJob={id};$('#enhBtn').disabled=true;$('#enhCancel').hidden=false;$('#enhNote').textContent='Starting…';bar('#enhBar',0);
   if(!enhW)enhW=new Worker('js/workers/enhance-worker.js',{type:'module'});
   const w=enhW,job=enhJob;
@@ -707,6 +716,7 @@ $('#enhBtn').onclick=()=>{
     S.preview={audio:d.audio,buf,sr,report:d.report};S.ab=true;
     $('#abBox').hidden=false;$('#enhApply').hidden=false;$('#useEnhRow').hidden=false;setAB(true);
     const r=d.report;$('#enhNote').innerHTML=r&&isFinite(r.inputLufs)?'<b>Preview ready.</b> Loudness '+r.inputLufs.toFixed(1)+' → '+r.outputLufs.toFixed(1)+' LUFS, peaks at '+r.peakDb.toFixed(1)+' dBFS. Play it, press <kbd data-k="ab">B</kbd> to compare.':'<b>Preview ready.</b> Press play, and <kbd data-k="ab">B</kbd> to compare.';
+    if(r&&r.notes&&r.notes.length){const n=document.createElement('div');n.textContent=r.notes.join(' ');$('#enhNote').appendChild(n)}
     refreshKeyUI();updateExportUI()};
   w.onerror=ev=>{enhJob=null;$('#enhBar').hidden=true;$('#enhCancel').hidden=true;$('#enhBtn').disabled=!S.clips.length;$('#enhNote').textContent='The enhancer stopped unexpectedly: '+(ev.message||'unknown error')};
   w.postMessage({id,audio:m,sampleRate:sr,params},[m.buffer])};
@@ -715,6 +725,26 @@ $('#enhApply').onclick=()=>{
   if(!S.preview)return;const p=S.preview,src=makeSrc(p.buf,'Enhanced');
   edit(a=>{a.length=0;a.push({id:uid(),src,a:0,b:p.buf.duration,t:0})},'Enhancement applied — Ctrl+Z brings the original back');
   $('#enhNote').textContent='Applied to the timeline. Undo restores the original.'};
+
+/* ---------- Autotune hand-off (Enhance Studio, same origin) ---------- */
+const HANDOFF='amusing-handoff';
+function hdb(){return new Promise((res,rej)=>{const r=indexedDB.open(HANDOFF,1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function handoff(op,key,val){const d=await hdb();return new Promise((res,rej)=>{const t=d.transaction('files',op==='get'?'readonly':'readwrite'),st=t.objectStore('files'),r=op==='get'?st.get(key):op==='put'?st.put(val,key):st.delete(key);t.oncomplete=()=>{d.close();res(r.result)};t.onerror=()=>{d.close();rej(t.error)}})}
+function wavBlob(chs,sr){const nc=chs.length,n=chs[0].length,b=new ArrayBuffer(44+n*nc*4),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*nc*4,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,3,true);v.setUint16(22,nc,true);v.setUint32(24,sr,true);v.setUint32(28,sr*nc*4,true);v.setUint16(32,nc*4,true);v.setUint16(34,32,true);w(36,'data');v.setUint32(40,n*nc*4,true);
+  const f=new Float32Array(b,44);for(let i=0;i<n;i++)for(let c=0;c<nc;c++)f[i*nc+c]=chs[c][i];return new Blob([b],{type:'audio/wav'})}
+// Autotune button: open the Studio in a new tab (this tab keeps your project) and hand it the timeline
+$('#autotuneLink').onclick=e=>{
+  if(!S.clips.length||R.active)return; e.preventDefault(); pausePlayback();
+  window.open('studio/?from=timeline#autotune','_blank');
+  const {out,sr}=renderMix();handoff('put','to-autotune',{blob:wavBlob(out,sr),name:'Timeline',t:Date.now()}).catch(()=>toast('Could not hand the timeline over. Export it and open it in Autotune.',1))};
+async function takeAutotune(m){
+  try{const nb=await getCtx().decodeAudioData(await m.blob.arrayBuffer()),src=makeSrc(nb,'Autotuned');
+    if(m.replace&&S.clips.length){edit(a=>{a.length=0;a.push({id:uid(),src,a:0,b:nb.duration,t:0})},'Autotune applied — Ctrl+Z brings the original back')}
+    else{const at=S.head;insertSource(src,at);toast('Autotuned audio added at '+fmt(at,1))}}
+  catch(e){toast('The autotuned audio could not be read',1)}}
+if('BroadcastChannel' in window){const bc=new BroadcastChannel(HANDOFF);bc.onmessage=e=>{const m=e.data;if(m&&m.type==='autotune-result'&&m.blob){bc.postMessage({type:'ack',t:m.t});takeAutotune(m)}}}
+if(location.hash==='#from-autotune'){history.replaceState(null,'',location.pathname);handoff('get','to-timeline').then(m=>{if(m&&m.blob){handoff('delete','to-timeline');takeAutotune({...m,replace:false})}}).catch(()=>{})}
 
 /* ---------- export: WAV / FLAC / MP3 / Opus in a worker ---------- */
 const X={fmt:'wav',kbps:{mp3:192,opus:96}};

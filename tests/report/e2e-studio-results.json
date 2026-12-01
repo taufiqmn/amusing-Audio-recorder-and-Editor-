@@ -3,7 +3,7 @@
   "id": "UI",
   "name": "first screen interactive",
   "pass": true,
-  "measured": "0.23 s on localhost",
+  "measured": "0.25 s on localhost",
   "threshold": "loads"
  },
  {
@@ -31,7 +31,7 @@
   "id": "B1",
   "name": "cancel stops a running file and frees its worker",
   "pass": true,
-  "measured": "148 ms",
+  "measured": "113 ms",
   "threshold": "< 1000 ms"
  },
  {
@@ -59,7 +59,7 @@
   "id": "A4/LUFS",
   "name": "enhanced loudness on target (files ≥ 8 s, Auto −16)",
   "pass": true,
-  "measured": "-16.07, -15.99, -16.08, -16.00, -16.10, -16.07, -16.01, -16.09, -15.99",
+  "measured": "-16.04, -16.11, -16.02, -15.96, -15.99, -16.07, -16.04, -16.04, -16.08",
   "threshold": "±0.5 LU"
  },
  {
@@ -73,7 +73,7 @@
   "id": "A4",
   "name": "A/B switch with loudness-matched playback; before/after loudness shown",
   "pass": true,
-  "measured": "before -19.3, after -16.1 LUFS; louder version turned down by 3.3 dB",
+  "measured": "before -19.3, after -16.0 LUFS; louder version turned down by 3.3 dB",
   "threshold": "switches, matched"
  },
  {
@@ -206,7 +206,7 @@
   "id": "D3",
   "name": "auto cut shortens long silences",
   "pass": true,
-  "measured": "{\"kind\": \"enhance\", \"autocut\": true, \"cuts\": {\"cuts\": 1, \"removedSec\": 0.85}, \"frames\": 403515}",
+  "measured": "{\"kind\": \"enhance\", \"autocut\": true, \"cuts\": {\"cuts\": 1, \"removedSec\": 0.84}, \"frames\": 403956}",
   "threshold": "> 0 pauses shortened"
  },
  {
@@ -262,7 +262,7 @@
   "id": "A11Y",
   "name": "axe-core: zero serious or critical violations",
   "pass": true,
-  "measured": "{\"enhance\": [], \"convert\": [], \"mic\": []}",
+  "measured": "{\"enhance\": [], \"convert\": [], \"mic\": [], \"autotune\": []}",
   "threshold": "0"
  }
 ]

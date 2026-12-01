@@ -8,3 +8,5 @@
 | Space Grotesk (Florian Karsten) | `public/studio/fonts/` | SIL Open Font License 1.1, `OFL-SpaceGrotesk.txt` |
 | Bricolage Grotesque, Figtree (editor page, loaded from Google Fonts) | Google Fonts | SIL Open Font License 1.1 |
 | axe-core (tests only, not shipped) | dev dependency | MPL-2.0 |
+
+No third-party code was added for Autotune. It implements published methods: YIN pitch detection (A. de Cheveigné and H. Kawahara, J. Acoust. Soc. Am. 111(4), 2002), TD-PSOLA pitch shifting (Moulines and Charpentier, Speech Communication 9, 1990) and the Krumhansl–Kessler key profiles (Psychological Review 89(4), 1982) for key detection.

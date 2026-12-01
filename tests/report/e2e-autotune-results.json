@@ -1,0 +1,177 @@
+[
+ {
+  "id": "LOAD",
+  "name": "/ loads with no console errors and no CSP violations",
+  "pass": true,
+  "measured": "errors [], CSP []",
+  "threshold": "none"
+ },
+ {
+  "id": "LOAD",
+  "name": "/classic.html loads with no console errors and no CSP violations",
+  "pass": true,
+  "measured": "errors [], CSP []",
+  "threshold": "none"
+ },
+ {
+  "id": "CLASSIC",
+  "name": "classic editor sliders include Presence and air, Exciter, Naturalness (no NaN)",
+  "pass": true,
+  "measured": "denoise=1,gate=4,deess=0.25,hp=70,warmth=1,mud=-1.5,presenceAir=0.5,exciter=0.2,naturalness=0.4,compRatio=2",
+  "threshold": "present"
+ },
+ {
+  "id": "LOAD",
+  "name": "/studio/#enhance loads with no console errors and no CSP violations",
+  "pass": true,
+  "measured": "errors [], CSP []",
+  "threshold": "none"
+ },
+ {
+  "id": "LOAD",
+  "name": "/studio/#autotune loads with no console errors and no CSP violations",
+  "pass": true,
+  "measured": "errors [], CSP []",
+  "threshold": "none"
+ },
+ {
+  "id": "ED/PRESET",
+  "name": "editor default preset is Natural voice with its slider values",
+  "pass": true,
+  "measured": "natural 0.4/0.5/0.2",
+  "threshold": "natural 0.4/0.5/0.2"
+ },
+ {
+  "id": "ED/PRESET",
+  "name": "choosing Podcast moves the sliders to its values",
+  "pass": true,
+  "measured": "0/0.6",
+  "threshold": "0/0.6"
+ },
+ {
+  "id": "ED/ENHANCE",
+  "name": "editor preview renders with Natural voice",
+  "pass": true,
+  "measured": "Preview ready. Loudness -16.9 \u2192 -16.0 LUFS, peaks at -7.1 dBFS. Play it, press B to compare.",
+  "threshold": "Preview ready"
+ },
+ {
+  "id": "AT/HANDOFF",
+  "name": "recorder Autotune button opens Autotune with the timeline loaded",
+  "pass": true,
+  "measured": "Timeline.wav \u00b7 0:07 \u00b7 44.1 kHz \u00b7 singing found in 81% of the time.",
+  "threshold": "Timeline loaded"
+ },
+ {
+  "id": "AT/KEY",
+  "name": "key detected on load (melody is in C major)",
+  "pass": true,
+  "measured": "C | major | Detected C major (confidence 97%).",
+  "threshold": "C major"
+ },
+ {
+  "id": "AT/RUN",
+  "name": "Correct pitch renders in the worker",
+  "pass": true,
+  "measured": "0.8 s for 7.5 s of audio",
+  "threshold": "renders"
+ },
+ {
+  "id": "AT/AB",
+  "name": "Original / Corrected switch",
+  "pass": true,
+  "measured": "corrected selected after run: true, original after click: true",
+  "threshold": "true/true"
+ },
+ {
+  "id": "AT/PLAY",
+  "name": "corrected audio plays",
+  "pass": true,
+  "measured": "True",
+  "threshold": "true"
+ },
+ {
+  "id": "AT/RATE",
+  "name": "corrected audio keeps sample rate, channels and length",
+  "pass": true,
+  "measured": "44100 Hz 1 ch 7.4900 s (input 44100 Hz 1 ch 7.4900 s)",
+  "threshold": "same"
+ },
+ {
+  "id": "AT/UNDO",
+  "name": "Undo steps back through corrections to the original",
+  "pass": true,
+  "measured": "1 then 0, download disabled True",
+  "threshold": "1, 0, disabled"
+ },
+ {
+  "id": "AT/MP3",
+  "name": "MP3 input decoded at its own rate (44.1 kHz)",
+  "pass": true,
+  "measured": "44100",
+  "threshold": 44100
+ },
+ {
+  "id": "AT/EXPORT",
+  "name": "download as MP3: melody44_autotuned.mp3",
+  "pass": true,
+  "measured": "mp3 44100 Hz 7.523 s",
+  "threshold": "44100 Hz, same length (\u00b160 ms for MP3)"
+ },
+ {
+  "id": "AT/EXPORT",
+  "name": "download as FLAC: melody44_autotuned.flac",
+  "pass": true,
+  "measured": "flac 44100 Hz 7.490 s",
+  "threshold": "44100 Hz, same length (\u00b160 ms for MP3)"
+ },
+ {
+  "id": "AT/EXPORT",
+  "name": "download as WAV: melody44_autotuned.wav",
+  "pass": true,
+  "measured": "pcm_s24le 44100 Hz 7.490 s",
+  "threshold": "44100 Hz, same length (\u00b160 ms for MP3)"
+ },
+ {
+  "id": "AT/SEND",
+  "name": "Send to timeline adds the corrected take to the open recorder (undoable)",
+  "pass": true,
+  "measured": "clips 1 \u2192 2",
+  "threshold": "+1"
+ },
+ {
+  "id": "AT/SEND",
+  "name": "Ctrl+Z in the recorder removes it again",
+  "pass": true,
+  "measured": "clips 1",
+  "threshold": "1"
+ },
+ {
+  "id": "AT/MOBILE",
+  "name": "Autotune page fits a 390 px phone screen",
+  "pass": true,
+  "measured": "True",
+  "threshold": "no horizontal scroll"
+ },
+ {
+  "id": "ST/PRESET",
+  "name": "Studio default preset is Natural voice",
+  "pass": true,
+  "measured": "natural",
+  "threshold": "natural"
+ },
+ {
+  "id": "CSP",
+  "name": "no CSP violations during the whole run",
+  "pass": true,
+  "measured": "[]",
+  "threshold": "none"
+ },
+ {
+  "id": "ERR",
+  "name": "no console errors in the recorder and Autotune tabs",
+  "pass": true,
+  "measured": "[]",
+  "threshold": "none"
+ }
+]

@@ -1,0 +1,149 @@
+[
+ {
+  "id": "VQ/PRESET",
+  "name": "Natural voice is the default preset (Studio and editor)",
+  "pass": true,
+  "measured": "natural / natural",
+  "threshold": "natural"
+ },
+ {
+  "id": "VQ/PRESET",
+  "name": "Natural voice is gentler than Podcast (Naturalness on, softer de-esser and gate, slow release)",
+  "pass": true,
+  "measured": "naturalness 40%/40%, de-ess 25/50, gate 4/10 dB, release 350 ms",
+  "threshold": "gentler"
+ },
+ {
+  "id": "VQ/TRACKER",
+  "name": "log-MMSE on a quiet recording: voice-gated noise tracker keeps the voice",
+  "pass": true,
+  "measured": "spectral distance 0.12 → 0.05 dB, warble 0.16 → 0.08",
+  "threshold": "< 60% of before"
+ },
+ {
+  "id": "VQ/SKIP",
+  "name": "Studio: quiet recording skips noise removal and the gate",
+  "pass": true,
+  "measured": "floor -82 dBFS, SNR 62 dB → denoise 0, gate 0",
+  "threshold": "skipped"
+ },
+ {
+  "id": "VQ/SKIP",
+  "name": "Studio: noisy recording is still cleaned",
+  "pass": true,
+  "measured": "denoise 1",
+  "threshold": "1"
+ },
+ {
+  "id": "VQ/SKIP",
+  "name": "editor: quiet recording skips noise removal, noisy one does not",
+  "pass": true,
+  "measured": "true / false",
+  "threshold": "true / false"
+ },
+ {
+  "id": "VQ/ECHO",
+  "name": "echo removal is off in a dry room and on in a live one",
+  "pass": true,
+  "measured": "echo 0 (dry) / 0.60 (RT60 0.8 s)",
+  "threshold": "0 / > 0.5"
+ },
+ {
+  "id": "VQ/ARTIFACT",
+  "name": "Studio Natural voice flutters less than Podcast (gain jitter)",
+  "pass": true,
+  "measured": "1.10 → 0.79 dB",
+  "threshold": "< 75% of Podcast"
+ },
+ {
+  "id": "VQ/HF",
+  "name": "Studio Natural voice: noise removal takes ≤ 1 dB of 4–12 kHz (crispness)",
+  "pass": true,
+  "measured": "1.98 dB",
+  "threshold": "> −1 dB"
+ },
+ {
+  "id": "VQ/TAIL",
+  "name": "Studio Natural voice keeps word tails and breaths better than Podcast",
+  "pass": true,
+  "measured": "10.7 → 14.6 dB",
+  "threshold": "higher"
+ },
+ {
+  "id": "VQ/ARTIFACT",
+  "name": "editor Natural voice flutters less than Podcast (gain jitter)",
+  "pass": true,
+  "measured": "1.66 → 0.88 dB",
+  "threshold": "< 75% of Podcast"
+ },
+ {
+  "id": "VQ/HF",
+  "name": "editor Natural voice: noise removal takes ≤ 1 dB of 4–12 kHz",
+  "pass": true,
+  "measured": "-0.29 dB",
+  "threshold": "> −1 dB"
+ },
+ {
+  "id": "VQ/LOUD",
+  "name": "Natural voice output on target and finite",
+  "pass": true,
+  "measured": "editor -15.95, Studio -16.10 LUFS",
+  "threshold": "−16 ± 0.5"
+ },
+ {
+  "id": "VQ/NATURALNESS",
+  "name": "Studio Naturalness 100% cuts the flutter on the voice",
+  "pass": true,
+  "measured": "jitter 1.10 → 0.79 dB",
+  "threshold": "< 75%"
+ },
+ {
+  "id": "VQ/NATURALNESS",
+  "name": "editor Naturalness 100% cuts the flutter on the voice",
+  "pass": true,
+  "measured": "jitter 1.66 → 0.74 dB",
+  "threshold": "< 75%"
+ },
+ {
+  "id": "VQ/NATURALNESS",
+  "name": "Studio Naturalness 100% still cleans the pauses",
+  "pass": true,
+  "measured": "pauses -12.3 (input) → -27.9 (0%) / -19.2 dB (100%)",
+  "threshold": "≥ 6 dB under the input"
+ },
+ {
+  "id": "VQ/PRESENCE",
+  "name": "Presence and air (+3/+3 dB): lifts 2.5–4.5 kHz and 11–13 kHz, leaves the lows",
+  "pass": true,
+  "measured": "presence +3.0 dB, air +2.5 dB, lows 0.1 dB",
+  "threshold": "> +2, > +2, ±0.6"
+ },
+ {
+  "id": "VQ/EXCITER",
+  "name": "exciter adds new energy at 8–12 kHz on a dull voice",
+  "pass": true,
+  "measured": "+6.1 dB over EQ alone",
+  "threshold": "> +3 dB"
+ },
+ {
+  "id": "VQ/EXCITER",
+  "name": "exciter makes the 2nd harmonic only (no aliasing)",
+  "pass": true,
+  "measured": "14 kHz -11 dB, 21 kHz -161 dB re 7 kHz",
+  "threshold": "H2 present, others < −60 dB"
+ },
+ {
+  "id": "VQ/EXCITER",
+  "name": "editor presenceAir matches the Studio stage",
+  "pass": true,
+  "measured": "0.94 vs 1.18 dB",
+  "threshold": "within 0.3 dB"
+ },
+ {
+  "id": "VQ/DEESS",
+  "name": "de-esser at 50% costs at most 2 dB of 4–12 kHz",
+  "pass": true,
+  "measured": "-1.69 dB",
+  "threshold": "> −2 dB"
+ }
+]

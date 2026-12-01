@@ -24,6 +24,7 @@
     <a href="#enhance" class="tab" data-tab="enhance">Enhance</a>
     <a href="#convert" class="tab" data-tab="convert">Convert</a>
     <a href="#mic" class="tab" data-tab="mic">Mic Check</a>
+    <a href="#autotune" class="tab" data-tab="autotune">Autotune</a>
   </nav>
   <div class="top-right">
     <span id="netState" class="net" aria-live="polite"></span>
@@ -175,6 +176,60 @@
       </div>
     </div>
   </section>
+  <!-- AUTOTUNE -->
+  <section class="page" id="page-autotune" aria-labelledby="h-at" hidden>
+    <div class="hero glass slim">
+      <div class="hero-text">
+        <h1 id="h-at">Autotune: pitch correction for singing</h1>
+        <p>Pulls every sung note to the nearest note of your key, from a gentle, natural touch to the hard "robot" effect. The voice keeps its own character: formants are preserved, so it never sounds like a chipmunk. Everything runs on this device.</p>
+        <p class="at-honest" id="atHonest"><b>Honest note:</b> results depend on the recording. It works best on a dry, solo vocal: one voice, no backing music, no harmonies and little room echo. Music, a second voice or strong echo confuse the pitch detector, and those parts may be skipped or corrected wrongly.</p>
+      </div>
+      <div class="drop" id="dropAt">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="drop-icon"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <strong>Drop a vocal recording here</strong>
+        <span>WAV, MP3, M4A, FLAC, OGG, Opus, WebM, AIFF. Or open the recorder and press Autotune to bring your timeline here.</span>
+        <div class="drop-actions"><button class="btn primary" type="button" id="atPick">Choose a file</button><a class="btn" href="../index.html" target="_blank" rel="noopener">Open the recorder</a></div>
+      </div>
+    </div>
+    <div class="layout">
+      <aside class="controls glass" aria-label="Autotune settings">
+        <h2 class="h2">Key and scale</h2>
+        <div class="row2">
+          <div class="field"><label for="atKey">Key</label><select id="atKey"></select></div>
+          <div class="field"><label for="atScale">Scale</label><select id="atScale"><option value="major">Major</option><option value="minor">Minor</option><option value="chromatic">Chromatic (all 12 notes)</option></select></div>
+        </div>
+        <div class="row"><button class="btn small" type="button" id="atDetect" disabled>Auto-detect key</button><span class="hint" id="atKeyOut" aria-live="polite"></span></div>
+        <div class="field"><label for="atRetune">Retune speed <output id="atRetuneOut"></output></label><input type="range" id="atRetune" min="0" max="400" step="5" value="60" aria-describedby="t-atRetune"><small id="t-atRetune">0 = instant "hard tune" effect. Higher = slower, more natural glide into each note.</small></div>
+        <div class="field"><label for="atAmount">Amount <output id="atAmountOut"></output></label><input type="range" id="atAmount" min="0" max="100" step="1" value="100" aria-describedby="t-atAmount"><small id="t-atAmount">How far each note is moved towards the target. 0% leaves the pitch untouched.</small></div>
+        <div class="field"><label for="atHumanize">Humanize <output id="atHumanizeOut"></output></label><input type="range" id="atHumanize" min="0" max="100" step="1" value="30" aria-describedby="t-atHumanize"><small id="t-atHumanize">Keeps your vibrato and small natural movements. 0% flattens them.</small></div>
+        <div class="field"><label for="atRef">Reference pitch (A4, Hz)</label><input type="number" id="atRef" min="415" max="466" step="0.5" value="440" inputmode="decimal"></div>
+        <div class="field"><label for="atFmt">Download as</label><select id="atFmt"></select></div>
+        <p class="privacy">🔒 Processed on this device. Nothing is uploaded.</p>
+      </aside>
+      <section class="queue-wrap" aria-labelledby="h-atres">
+        <div class="batch glass">
+          <h2 class="h2" id="h-atres">Pitch</h2>
+          <div class="overall" id="atStatus" aria-live="polite">No recording yet.</div>
+          <div class="batch-actions">
+            <button class="btn primary" type="button" id="atRun" disabled>Correct pitch</button>
+            <button class="btn" type="button" id="atUndo" disabled>Undo</button>
+          </div>
+        </div>
+        <div class="glass at-card">
+          <div class="at-bar" hidden id="atBar"><div class="at-bar-fill" id="atBarFill"></div></div>
+          <canvas id="atGraph" class="at-graph" role="img" aria-label="Pitch graph: detected pitch in grey, corrected pitch in colour, scale notes as lines"></canvas>
+          <p class="hint at-legend"><span class="at-sw at-sw-det" aria-hidden="true"></span>Detected pitch <span class="at-sw at-sw-cor" aria-hidden="true"></span>Corrected pitch (preview updates as you move the sliders) <span class="at-sw at-sw-note" aria-hidden="true"></span>Notes of the scale</p>
+          <div class="ab">
+            <button class="btn small" type="button" id="atPlay" disabled>▶ Play</button>
+            <div class="seg" role="radiogroup" aria-label="Compare"><button type="button" role="radio" data-atab="0" aria-checked="false" disabled>Original</button><button type="button" role="radio" data-atab="1" aria-checked="true" disabled>Corrected</button></div>
+            <button class="btn small" type="button" id="atDownload" disabled>Download</button>
+            <button class="btn small" type="button" id="atSend" disabled>Send to timeline</button>
+          </div>
+          <ul class="notes" id="atNotes"></ul>
+        </div>
+      </section>
+    </div>
+  </section>
 </main>
 <footer class="credit">Made by <strong>Md Taufiqur Rahman</strong> · Amusing Study Hall</footer>
 
@@ -197,6 +252,7 @@
 </dialog>
 <input type="file" id="pickFiles" multiple accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.oga,.opus,.webm,.aif,.aiff,.mp4,.mov,.mkv,.3gp" hidden>
 <input type="file" id="pickDir" webkitdirectory multiple hidden>
+<input type="file" id="atFile" accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.oga,.opus,.webm,.aif,.aiff,.mp4,.mov,.mkv" hidden>
 <div id="sr" class="sr-only" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <noscript><p class="noscript">Enhance Studio needs JavaScript.</p></noscript>

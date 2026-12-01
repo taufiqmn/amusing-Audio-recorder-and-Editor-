@@ -1,0 +1,1246 @@
+{
+ "generated": "2026-11-30T16:21:17.339Z",
+ "real": true,
+ "orig": true,
+ "rows": [
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "input (unprocessed)",
+   "hfDb": -0.7954898245427358,
+   "hfBandDb": [
+    -0.7463371860468032,
+    -0.9516522400488763,
+    -0.4060802344267751
+   ],
+   "lsdLow": 8.077701470417319,
+   "lsdHigh": 20.415729605424062,
+   "warble": 1.9438857293032001,
+   "tailDb": 20.08857985191813,
+   "pauseDb": -12.317676230002878,
+   "speechFrames": 943,
+   "jitter": 0
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Studio · Podcast (before)",
+   "hfDb": -1.823510059551337,
+   "hfBandDb": [
+    -0.768085449551299,
+    -3.1898174726866113,
+    -0.8112324558736876
+   ],
+   "lsdLow": 7.546076761396242,
+   "lsdHigh": 8.60181193711686,
+   "warble": 2.0927385063599027,
+   "tailDb": 6.405272652965484,
+   "pauseDb": -28.275934770428,
+   "speechFrames": 943,
+   "jitter": 1.1934768593739422,
+   "skipped": false,
+   "seconds": 3.585
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Studio · Auto (before)",
+   "hfDb": -4.105663680584974,
+   "hfBandDb": [
+    -3.294453222571477,
+    -5.691558601904755,
+    -2.2020629414848294
+   ],
+   "lsdLow": 8.359121543010367,
+   "lsdHigh": 20.612941003989295,
+   "warble": 1.954810054014158,
+   "tailDb": 19.60837638502173,
+   "pauseDb": -12.728741437142414,
+   "speechFrames": 943,
+   "jitter": 0.28268225138649117,
+   "skipped": false,
+   "seconds": 3.652
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -6.7755360201127495,
+   "hfBandDb": [
+    -5.586064922215617,
+    -8.218949435801017,
+    -5.934172460709204
+   ],
+   "lsdLow": 6.530730037226515,
+   "lsdHigh": 7.207142827545498,
+   "warble": 2.0653343768625216,
+   "tailDb": 12.393749468810178,
+   "pauseDb": -31.47894312397677,
+   "speechFrames": 943,
+   "jitter": 1.5771502549314107,
+   "skipped": false,
+   "seconds": 0.732
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Studio · Podcast (after)",
+   "hfDb": -1.5433129533909304,
+   "hfBandDb": [
+    -1.1336258667508028,
+    -2.061829241737267,
+    -0.9327149436643856
+   ],
+   "lsdLow": 7.016512488763757,
+   "lsdHigh": 8.865290030869485,
+   "warble": 2.045077445642979,
+   "tailDb": 10.534555386783014,
+   "pauseDb": -27.462922737471075,
+   "speechFrames": 943,
+   "jitter": 1.0793616213545096,
+   "skipped": false,
+   "seconds": 4.367
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Studio · Auto (after)",
+   "hfDb": -3.2861416944829926,
+   "hfBandDb": [
+    -3.0071278014644878,
+    -3.8544065191529118,
+    -2.2707280307736086
+   ],
+   "lsdLow": 8.055434834195347,
+   "lsdHigh": 19.879735066166084,
+   "warble": 1.9431226099625591,
+   "tailDb": 18.861689327761134,
+   "pauseDb": -13.518728228788365,
+   "speechFrames": 943,
+   "jitter": 0.3210365073676003,
+   "skipped": false,
+   "seconds": 4.003
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Studio · Natural voice",
+   "hfDb": -2.0910890224045824,
+   "hfBandDb": [
+    -1.8919511978053767,
+    -2.355365979927107,
+    -1.7072871284073283
+   ],
+   "lsdLow": 6.107471602463526,
+   "lsdHigh": 14.892118213655523,
+   "warble": 2.008210691212439,
+   "tailDb": 14.420043883340965,
+   "pauseDb": -23.426214106560316,
+   "speechFrames": 943,
+   "jitter": 0.789743183007658,
+   "skipped": false,
+   "seconds": 3.31
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Editor · Podcast (after)",
+   "hfDb": -6.947901037948568,
+   "hfBandDb": [
+    -6.369491422279964,
+    -7.559593682437642,
+    -6.469844397780234
+   ],
+   "lsdLow": 6.734843800493338,
+   "lsdHigh": 7.182438715505115,
+   "warble": 2.068343999011045,
+   "tailDb": 12.397096579590023,
+   "pauseDb": -31.38772165776339,
+   "speechFrames": 943,
+   "jitter": 1.5818008096257452,
+   "skipped": false,
+   "seconds": 0.916
+  },
+  {
+   "clip": "synthetic · pink noise 10 dB",
+   "config": "Editor · Natural voice",
+   "hfDb": -4.083104814093319,
+   "hfBandDb": [
+    -3.7516990353630884,
+    -4.490015982250177,
+    -3.6008176457750327
+   ],
+   "lsdLow": 7.398886468244672,
+   "lsdHigh": 15.809077281921972,
+   "warble": 1.949332629150655,
+   "tailDb": 15.409162895788079,
+   "pauseDb": -24.308947139658876,
+   "speechFrames": 943,
+   "jitter": 0.8616662819112975,
+   "skipped": false,
+   "seconds": 0.793
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "input (unprocessed)",
+   "hfDb": -0.00642924406721157,
+   "hfBandDb": [
+    -0.006346421570949445,
+    -0.006508991146654264,
+    -0.006361401711589387
+   ],
+   "lsdLow": 1.688194528797374,
+   "lsdHigh": 0.7000880482949418,
+   "warble": 0.7058724217161558,
+   "tailDb": 21.91069355612701,
+   "pauseDb": -10.323949206032076,
+   "speechFrames": 943,
+   "jitter": 0
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Studio · Podcast (before)",
+   "hfDb": -4.8614329207248135,
+   "hfBandDb": [
+    -3.805947096797372,
+    -6.533888642698198,
+    -3.317808927552548
+   ],
+   "lsdLow": 5.670101517022804,
+   "lsdHigh": 5.233669085500881,
+   "warble": 1.2943415886040304,
+   "tailDb": 6.333700546393489,
+   "pauseDb": -24.318021528123605,
+   "speechFrames": 943,
+   "jitter": 1.2376327225369648,
+   "skipped": false,
+   "seconds": 3.047
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Studio · Auto (before)",
+   "hfDb": -4.1198782782984855,
+   "hfBandDb": [
+    -3.3097279727052844,
+    -5.551229865030211,
+    -2.4662816215975774
+   ],
+   "lsdLow": 2.4393815242672665,
+   "lsdHigh": 2.059039204949963,
+   "warble": 0.7666235675449222,
+   "tailDb": 20.477472368780315,
+   "pauseDb": -12.03755357833661,
+   "speechFrames": 943,
+   "jitter": 0.3835089040864277,
+   "skipped": false,
+   "seconds": 3.324
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -6.676914292433075,
+   "hfBandDb": [
+    -6.226455448860569,
+    -7.770583125918168,
+    -4.968534338675033
+   ],
+   "lsdLow": 4.574596921728881,
+   "lsdHigh": 4.242561509147029,
+   "warble": 1.0609012282872814,
+   "tailDb": 18.760471808254636,
+   "pauseDb": -20.871928607324786,
+   "speechFrames": 943,
+   "jitter": 0.8879675576537504,
+   "skipped": false,
+   "seconds": 1.082
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Studio · Podcast (after)",
+   "hfDb": -4.6751542500773455,
+   "hfBandDb": [
+    -4.354394945717055,
+    -5.2788725892693185,
+    -3.6742179708159792
+   ],
+   "lsdLow": 5.604790005930028,
+   "lsdHigh": 4.607587557163435,
+   "warble": 1.0586345354098041,
+   "tailDb": 9.176644089309091,
+   "pauseDb": -23.96236585310482,
+   "speechFrames": 943,
+   "jitter": 0.95564466516874,
+   "skipped": false,
+   "seconds": 3.214
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Studio · Auto (after)",
+   "hfDb": -2.927660937400284,
+   "hfBandDb": [
+    -2.7592830851873265,
+    -3.273528017892851,
+    -2.253210893771402
+   ],
+   "lsdLow": 2.4729783513812844,
+   "lsdHigh": 1.928211463551232,
+   "warble": 0.7704912227879472,
+   "tailDb": 19.652755637649836,
+   "pauseDb": -13.128599214937182,
+   "speechFrames": 943,
+   "jitter": 0.4041237648980241,
+   "skipped": false,
+   "seconds": 3.729
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Studio · Natural voice",
+   "hfDb": -3.8278894203609304,
+   "hfBandDb": [
+    -3.823770343843995,
+    -4.0510323125971714,
+    -3.149497372861859
+   ],
+   "lsdLow": 3.853517935875006,
+   "lsdHigh": 5.181306084971683,
+   "warble": 0.8835823465093372,
+   "tailDb": 17.476764196810823,
+   "pauseDb": -15.826111123080608,
+   "speechFrames": 943,
+   "jitter": 0.621055320047824,
+   "skipped": false,
+   "seconds": 3.602
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Editor · Podcast (after)",
+   "hfDb": -6.2799167880179665,
+   "hfBandDb": [
+    -6.493777736274026,
+    -6.570981473410177,
+    -5.0674966224921505
+   ],
+   "lsdLow": 4.865486159853155,
+   "lsdHigh": 4.1954233179627325,
+   "warble": 1.0539362459567911,
+   "tailDb": 18.670776738641447,
+   "pauseDb": -20.964377774138203,
+   "speechFrames": 943,
+   "jitter": 0.8817683815004351,
+   "skipped": false,
+   "seconds": 0.765
+  },
+  {
+   "clip": "synthetic · fan 5 dB",
+   "config": "Editor · Natural voice",
+   "hfDb": -3.2219238474498146,
+   "hfBandDb": [
+    -3.2647660789594606,
+    -3.371575952602232,
+    -2.6646389322687725
+   ],
+   "lsdLow": 3.404558766528074,
+   "lsdHigh": 4.142581452462267,
+   "warble": 0.869179714343342,
+   "tailDb": 18.800274702892082,
+   "pauseDb": -20.435967041888446,
+   "speechFrames": 943,
+   "jitter": 0.6026070449120002,
+   "skipped": false,
+   "seconds": 0.789
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "input (unprocessed)",
+   "hfDb": -0.11012064787930065,
+   "hfBandDb": [
+    -0.05025763147515494,
+    -0.11923409369213211,
+    -0.1604416985884165
+   ],
+   "lsdLow": 4.723477246532635,
+   "lsdHigh": 7.490464562753101,
+   "warble": 1.893405306835004,
+   "tailDb": 26.290340528818792,
+   "pauseDb": -12.120723409674643,
+   "speechFrames": 943,
+   "jitter": 0
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Studio · Podcast (before)",
+   "hfDb": -5.164440509299283,
+   "hfBandDb": [
+    -4.018857992972989,
+    -6.7445116696259095,
+    -3.9347335587489987
+   ],
+   "lsdLow": 6.030150520773845,
+   "lsdHigh": 9.300376727419227,
+   "warble": 2.0955378491129597,
+   "tailDb": 21.81326258538547,
+   "pauseDb": -16.203244355305685,
+   "speechFrames": 943,
+   "jitter": 0.9313910922818402,
+   "skipped": false,
+   "seconds": 3.299
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Studio · Auto (before)",
+   "hfDb": -4.920860572367984,
+   "hfBandDb": [
+    -3.8236377588511403,
+    -6.5096063092999135,
+    -3.5644777264996232
+   ],
+   "lsdLow": 5.384810515758594,
+   "lsdHigh": 7.493167719078564,
+   "warble": 2.0357695504849866,
+   "tailDb": 21.08456810255857,
+   "pauseDb": -16.648442676631134,
+   "speechFrames": 943,
+   "jitter": 0.9118607761955871,
+   "skipped": false,
+   "seconds": 3.014
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -17.99010452374283,
+   "hfBandDb": [
+    -16.742927515259137,
+    -19.074483711650302,
+    -18.213023675942594
+   ],
+   "lsdLow": 6.236666530594997,
+   "lsdHigh": 6.598398604517741,
+   "warble": 2.145287134466669,
+   "tailDb": 24.755473196709783,
+   "pauseDb": -13.55431453814613,
+   "speechFrames": 943,
+   "jitter": 0.8438184131794585,
+   "skipped": false,
+   "seconds": 0.751
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Studio · Podcast (after)",
+   "hfDb": -4.5348479965053015,
+   "hfBandDb": [
+    -4.0498429452185185,
+    -5.120060190556241,
+    -3.8716212858475316
+   ],
+   "lsdLow": 5.496430923991527,
+   "lsdHigh": 7.593618560334362,
+   "warble": 1.956306606329097,
+   "tailDb": 22.21965517634688,
+   "pauseDb": -15.67064650399405,
+   "speechFrames": 943,
+   "jitter": 0.7072398381143822,
+   "skipped": false,
+   "seconds": 3.217
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Studio · Auto (after)",
+   "hfDb": -4.135506614693064,
+   "hfBandDb": [
+    -3.7164514122877033,
+    -4.615150763869867,
+    -3.5899332318540376
+   ],
+   "lsdLow": 5.402087048135704,
+   "lsdHigh": 7.415703428207499,
+   "warble": 1.9802481379062045,
+   "tailDb": 21.459462510172358,
+   "pauseDb": -16.154942998460754,
+   "speechFrames": 943,
+   "jitter": 0.8197475083788502,
+   "skipped": false,
+   "seconds": 2.943
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Studio · Natural voice",
+   "hfDb": -4.4685568884367255,
+   "hfBandDb": [
+    -4.160126983880151,
+    -4.736611467523207,
+    -4.2679719299223695
+   ],
+   "lsdLow": 5.466860837298545,
+   "lsdHigh": 8.036296628758324,
+   "warble": 1.9230624181911216,
+   "tailDb": 24.448947308534564,
+   "pauseDb": -13.676066490808743,
+   "speechFrames": 943,
+   "jitter": 0.44763968404467813,
+   "skipped": false,
+   "seconds": 3.273
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Editor · Podcast (after)",
+   "hfDb": -17.998530012736367,
+   "hfBandDb": [
+    -17.25286110859341,
+    -18.639918685024337,
+    -17.958395940933762
+   ],
+   "lsdLow": 6.442870380735289,
+   "lsdHigh": 6.528565847833249,
+   "warble": 2.146510124848848,
+   "tailDb": 24.77481287731863,
+   "pauseDb": -13.544781179409128,
+   "speechFrames": 943,
+   "jitter": 0.8439781441699377,
+   "skipped": false,
+   "seconds": 0.833
+  },
+  {
+   "clip": "synthetic · room 0.8 s",
+   "config": "Editor · Natural voice",
+   "hfDb": -5.20490142136154,
+   "hfBandDb": [
+    -4.875038044676236,
+    -5.482379174356495,
+    -5.036814668683208
+   ],
+   "lsdLow": 5.5118015970146095,
+   "lsdHigh": 7.6811832485441585,
+   "warble": 1.9500423474417439,
+   "tailDb": 25.269034296707844,
+   "pauseDb": -13.09719206733924,
+   "speechFrames": 943,
+   "jitter": 0.3972844901583283,
+   "skipped": false,
+   "seconds": 0.885
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "input (unprocessed)",
+   "hfDb": 0,
+   "hfBandDb": [
+    0,
+    0,
+    0
+   ],
+   "lsdLow": 0,
+   "lsdHigh": 0,
+   "warble": 0,
+   "tailDb": 0,
+   "pauseDb": -44.8295301749484,
+   "speechFrames": 614,
+   "jitter": 0
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Studio · Podcast (before)",
+   "hfDb": 0.20016826385095832,
+   "hfBandDb": [
+    0.6755608581594403,
+    -1.2979682363502043,
+    1.6580293659094787
+   ],
+   "lsdLow": 5.531832294480616,
+   "lsdHigh": 5.5065727787718295,
+   "warble": 1.1965724127390807,
+   "tailDb": -0.9053730251286123,
+   "pauseDb": -44.346370447172205,
+   "speechFrames": 614,
+   "jitter": 1.1965724127390809,
+   "skipped": false,
+   "seconds": 2.236
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Studio · Auto (before)",
+   "hfDb": 0.1195343409785592,
+   "hfBandDb": [
+    0.5779733897313744,
+    -1.3591575491415728,
+    1.5678152180903497
+   ],
+   "lsdLow": 2.9794870904461694,
+   "lsdHigh": 2.98286619990955,
+   "warble": 0.6494300622439612,
+   "tailDb": 0.8148052390707432,
+   "pauseDb": -42.41984948036642,
+   "speechFrames": 614,
+   "jitter": 0.6494300622439613,
+   "skipped": false,
+   "seconds": 2.317
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -0.007794403204949729,
+   "hfBandDb": [
+    0.788659608381721,
+    -1.5379118584301832,
+    1.272027191192488
+   ],
+   "lsdLow": 2.832447366844634,
+   "lsdHigh": 2.845201673590217,
+   "warble": 0.3923308545687826,
+   "tailDb": 1.8868522711524036,
+   "pauseDb": -49.37495596095666,
+   "speechFrames": 614,
+   "jitter": 0.39233085456878264,
+   "skipped": false,
+   "seconds": 0.547
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Studio · Podcast (after)",
+   "hfDb": 0.6695381070483768,
+   "hfBandDb": [
+    0.5155481959951818,
+    -0.038861100830642314,
+    1.7260679410197008
+   ],
+   "lsdLow": 3.122861408993308,
+   "lsdHigh": 2.9739969433420343,
+   "warble": 0.2514790455919295,
+   "tailDb": 3.6513555078643782,
+   "pauseDb": -40.30390469488262,
+   "speechFrames": 614,
+   "jitter": 0.25147904559192963,
+   "skipped": true,
+   "seconds": 0.997
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Studio · Auto (after)",
+   "hfDb": 0.9741043754111826,
+   "hfBandDb": [
+    0.6864217526739287,
+    0.4809873693379956,
+    1.859283306306276
+   ],
+   "lsdLow": 2.940513334746045,
+   "lsdHigh": 2.8195886997758195,
+   "warble": 0.24167846825420208,
+   "tailDb": 3.5703575357890527,
+   "pauseDb": -40.44098752933708,
+   "speechFrames": 614,
+   "jitter": 0.24167846825420214,
+   "skipped": true,
+   "seconds": 0.928
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Studio · Natural voice",
+   "hfDb": 1.1247191474473146,
+   "hfBandDb": [
+    0.8458956007841705,
+    0.8499432376648093,
+    1.729397025215011
+   ],
+   "lsdLow": 2.666881676995869,
+   "lsdHigh": 3.905410521924464,
+   "warble": 0.30462502184278073,
+   "tailDb": 3.026692748067712,
+   "pauseDb": -41.27425440486391,
+   "speechFrames": 614,
+   "jitter": 0.3046250218427808,
+   "skipped": true,
+   "seconds": 0.958
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Editor · Podcast (after)",
+   "hfDb": 0.38343246075183446,
+   "hfBandDb": [
+    0.5060803564730234,
+    -0.38680746109595,
+    1.3412684155532446
+   ],
+   "lsdLow": 3.2653607139143466,
+   "lsdHigh": 3.162466016087489,
+   "warble": 0.24640662643406452,
+   "tailDb": 2.655709929360416,
+   "pauseDb": -42.28869314728107,
+   "speechFrames": 614,
+   "jitter": 0.2464066264340646,
+   "skipped": true,
+   "seconds": 0.386
+  },
+  {
+   "clip": "real · clean mic",
+   "config": "Editor · Natural voice",
+   "hfDb": 0.5445772463608329,
+   "hfBandDb": [
+    0.5450401321271929,
+    0.20820318784631997,
+    1.048827124863771
+   ],
+   "lsdLow": 2.3585590662900717,
+   "lsdHigh": 3.3452984791425404,
+   "warble": 0.25214524190941046,
+   "tailDb": 1.7626372623656497,
+   "pauseDb": -43.36946622083919,
+   "speechFrames": 614,
+   "jitter": 0.2521452419094102,
+   "skipped": true,
+   "seconds": 0.296
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "input (unprocessed)",
+   "hfDb": -0.0007572383766356605,
+   "hfBandDb": [
+    0.038971956771526095,
+    -0.015376027933382552,
+    -0.005994962832822637
+   ],
+   "lsdLow": 6.263130832810564,
+   "lsdHigh": 6.201222448252966,
+   "warble": 1.658711133696381,
+   "tailDb": 18.960547319107253,
+   "pauseDb": -17.706468750553768,
+   "speechFrames": 614,
+   "jitter": 0
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Studio · Podcast (before)",
+   "hfDb": 0.2203222490537866,
+   "hfBandDb": [
+    0.4053931846420067,
+    -1.1864770470616852,
+    1.7695964339628647
+   ],
+   "lsdLow": 6.526120597904293,
+   "lsdHigh": 7.157496093601017,
+   "warble": 2.1406918435574362,
+   "tailDb": 16.22026490276043,
+   "pauseDb": -32.52018806631529,
+   "speechFrames": 614,
+   "jitter": 1.6190480652518513,
+   "skipped": false,
+   "seconds": 2.173
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Studio · Auto (before)",
+   "hfDb": 0.24714860431710162,
+   "hfBandDb": [
+    0.33698889842307356,
+    -1.1340410750938128,
+    1.8202450589464663
+   ],
+   "lsdLow": 5.355241042436898,
+   "lsdHigh": 5.738190240365217,
+   "warble": 1.9096308038926593,
+   "tailDb": 16.196533171482237,
+   "pauseDb": -27.999537183569668,
+   "speechFrames": 614,
+   "jitter": 1.1995451925451266,
+   "skipped": false,
+   "seconds": 2.362
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -0.04063859875401721,
+   "hfBandDb": [
+    0.7149097646970901,
+    -1.5546423353056902,
+    1.2523209143216327
+   ],
+   "lsdLow": 5.220081107653859,
+   "lsdHigh": 5.673856050752923,
+   "warble": 1.7329340115753762,
+   "tailDb": 10.899189389555794,
+   "pauseDb": -48.3178945606001,
+   "speechFrames": 614,
+   "jitter": 1.2931437258355856,
+   "skipped": false,
+   "seconds": 0.477
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Studio · Podcast (after)",
+   "hfDb": 0.6942734214107578,
+   "hfBandDb": [
+    0.24873997166642958,
+    0.040397528283113715,
+    1.845070932896638
+   ],
+   "lsdLow": 5.212049873510243,
+   "lsdHigh": 5.767983197077735,
+   "warble": 1.8095238488452565,
+   "tailDb": 19.26620796721251,
+   "pauseDb": -21.499471448700326,
+   "speechFrames": 614,
+   "jitter": 1.2132014014940908,
+   "skipped": false,
+   "seconds": 2.373
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Studio · Auto (after)",
+   "hfDb": 1.0583091693928197,
+   "hfBandDb": [
+    0.4607707105384158,
+    0.6346151300783314,
+    2.0266742253494385
+   ],
+   "lsdLow": 4.701765264430286,
+   "lsdHigh": 5.207562189652113,
+   "warble": 1.7597037395317188,
+   "tailDb": 16.220318193967064,
+   "pauseDb": -27.734908021138303,
+   "speechFrames": 614,
+   "jitter": 1.1535707225887666,
+   "skipped": false,
+   "seconds": 2.341
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Studio · Natural voice",
+   "hfDb": 1.138460455854538,
+   "hfBandDb": [
+    0.6804704097712726,
+    0.8984793831579965,
+    1.798894121526292
+   ],
+   "lsdLow": 5.540572980410416,
+   "lsdHigh": 6.105046918069662,
+   "warble": 1.6862062217802596,
+   "tailDb": 18.11904673120371,
+   "pauseDb": -22.529390444679926,
+   "speechFrames": 614,
+   "jitter": 0.674135718474484,
+   "skipped": false,
+   "seconds": 2.408
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Editor · Podcast (after)",
+   "hfDb": 0.4482575636823586,
+   "hfBandDb": [
+    0.4828915495172863,
+    -0.2949748190625545,
+    1.428475968044821
+   ],
+   "lsdLow": 5.399248971783098,
+   "lsdHigh": 5.686547665262725,
+   "warble": 1.7221804234054323,
+   "tailDb": 10.747712382087604,
+   "pauseDb": -48.41177633745545,
+   "speechFrames": 614,
+   "jitter": 1.2860887786588113,
+   "skipped": false,
+   "seconds": 0.582
+  },
+  {
+   "clip": "real · noisy room (street noise 10 dB)",
+   "config": "Editor · Natural voice",
+   "hfDb": 0.5908190729308489,
+   "hfBandDb": [
+    0.5520255567634953,
+    0.27697691071065567,
+    1.089615761861631
+   ],
+   "lsdLow": 5.916792868342856,
+   "lsdHigh": 6.500181427551188,
+   "warble": 1.645200621153074,
+   "tailDb": 13.781367782286218,
+   "pauseDb": -29.689448583067787,
+   "speechFrames": 614,
+   "jitter": 0.7258546290964539,
+   "skipped": false,
+   "seconds": 0.6
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "input (unprocessed)",
+   "hfDb": -0.0377853859628583,
+   "hfBandDb": [
+    0.261326928243955,
+    -0.15352232065248206,
+    -0.07240545016813371
+   ],
+   "lsdLow": 10.538478087828238,
+   "lsdHigh": 10.586692698609955,
+   "warble": 2.5890678729702286,
+   "tailDb": 27.00953397493683,
+   "pauseDb": -9.56432745148583,
+   "speechFrames": 614,
+   "jitter": 0
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Studio · Podcast (before)",
+   "hfDb": -0.22762060591999256,
+   "hfBandDb": [
+    -0.3428453365364934,
+    -1.58844691411596,
+    1.428551286392148
+   ],
+   "lsdLow": 7.850445980930471,
+   "lsdHigh": 8.34462129277083,
+   "warble": 2.7598413564336868,
+   "tailDb": 24.622744064669284,
+   "pauseDb": -20.75326830707282,
+   "speechFrames": 614,
+   "jitter": 1.6665860694590036,
+   "skipped": false,
+   "seconds": 2.041
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Studio · Auto (before)",
+   "hfDb": -0.20329775685749873,
+   "hfBandDb": [
+    -0.3359538229472516,
+    -1.5335643688788494,
+    1.4334004864904637
+   ],
+   "lsdLow": 7.672053352026546,
+   "lsdHigh": 7.920657314632886,
+   "warble": 2.6080856544159414,
+   "tailDb": 24.56852936244955,
+   "pauseDb": -17.971775452075725,
+   "speechFrames": 614,
+   "jitter": 1.2206450651785459,
+   "skipped": false,
+   "seconds": 2.092
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -0.08240733003755629,
+   "hfBandDb": [
+    0.6729560313190905,
+    -1.587273623355994,
+    1.2038255535559754
+   ],
+   "lsdLow": 7.4817676663723125,
+   "lsdHigh": 7.5283868469790205,
+   "warble": 2.529271068818831,
+   "tailDb": 24.021510912424304,
+   "pauseDb": -24.762538518890292,
+   "speechFrames": 614,
+   "jitter": 1.6699357735985676,
+   "skipped": false,
+   "seconds": 0.464
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Studio · Podcast (after)",
+   "hfDb": 0.4718820209764636,
+   "hfBandDb": [
+    -0.4667392541134632,
+    -0.10456935634845532,
+    1.7640324004951502
+   ],
+   "lsdLow": 7.43329948797372,
+   "lsdHigh": 7.9279890602361816,
+   "warble": 2.619643167714074,
+   "tailDb": 26.37022507249722,
+   "pauseDb": -14.634053824025948,
+   "speechFrames": 614,
+   "jitter": 1.4157249579636222,
+   "skipped": false,
+   "seconds": 2.356
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Studio · Auto (after)",
+   "hfDb": 0.8796185247909991,
+   "hfBandDb": [
+    -0.1849814038996822,
+    0.5287645233836917,
+    1.9783396625404182
+   ],
+   "lsdLow": 6.956510968187418,
+   "lsdHigh": 7.393995697684078,
+   "warble": 2.5665004154546223,
+   "tailDb": 22.693867194952425,
+   "pauseDb": -20.19718590012605,
+   "speechFrames": 614,
+   "jitter": 1.3928052660318833,
+   "skipped": false,
+   "seconds": 2.363
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Studio · Natural voice",
+   "hfDb": 1.0468266690854242,
+   "hfBandDb": [
+    0.41410732703354647,
+    0.8557569090855983,
+    1.733691806826756
+   ],
+   "lsdLow": 9.264518987853876,
+   "lsdHigh": 9.515656170048183,
+   "warble": 2.556360833577235,
+   "tailDb": 25.94971109674447,
+   "pauseDb": -12.591105083331847,
+   "speechFrames": 614,
+   "jitter": 0.7665091105062175,
+   "skipped": false,
+   "seconds": 2.42
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Editor · Podcast (after)",
+   "hfDb": 0.4618496816908062,
+   "hfBandDb": [
+    0.4793102043740767,
+    -0.2625777001588805,
+    1.431470586588306
+   ],
+   "lsdLow": 7.613306804674136,
+   "lsdHigh": 7.49737041161678,
+   "warble": 2.5215384990773635,
+   "tailDb": 23.839046548700885,
+   "pauseDb": -24.950495707025212,
+   "speechFrames": 614,
+   "jitter": 1.666444825600462,
+   "skipped": false,
+   "seconds": 0.734
+  },
+  {
+   "clip": "real · noisy room (street noise 0 dB)",
+   "config": "Editor · Natural voice",
+   "hfDb": 0.6281375731064909,
+   "hfBandDb": [
+    0.6726755411964707,
+    0.3105423367605402,
+    1.0787654100830952
+   ],
+   "lsdLow": 9.372499219260055,
+   "lsdHigh": 9.527556988943463,
+   "warble": 2.4889580564029172,
+   "tailDb": 25.092482374818154,
+   "pauseDb": -15.951058538360225,
+   "speechFrames": 614,
+   "jitter": 0.8817948398766019,
+   "skipped": false,
+   "seconds": 0.812
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "input (unprocessed)",
+   "hfDb": -0.08354722401093961,
+   "hfBandDb": [
+    -0.0965911521362095,
+    -0.01672483895776722,
+    -0.18455759957811146
+   ],
+   "lsdLow": 8.240990373973418,
+   "lsdHigh": 8.28183816885367,
+   "warble": 2.7020570689804786,
+   "tailDb": 17.52892255629076,
+   "pauseDb": -37.36045695952246,
+   "speechFrames": 614,
+   "jitter": 0
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Studio · Podcast (before)",
+   "hfDb": 0.04610714291507745,
+   "hfBandDb": [
+    0.5832273524175218,
+    -1.3557148532643595,
+    1.3803645910639393
+   ],
+   "lsdLow": 7.809318929492602,
+   "lsdHigh": 8.092321066781539,
+   "warble": 2.848018739609131,
+   "tailDb": 13.266939335492793,
+   "pauseDb": -42.09333295800501,
+   "speechFrames": 614,
+   "jitter": 1.2324427981950503,
+   "skipped": false,
+   "seconds": 2.006
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Studio · Auto (before)",
+   "hfDb": -0.12040316175875465,
+   "hfBandDb": [
+    0.4565058280740928,
+    -1.550775909997549,
+    1.2135002496225296
+   ],
+   "lsdLow": 7.054158549274414,
+   "lsdHigh": 7.0626892136494686,
+   "warble": 2.7064585073783407,
+   "tailDb": 12.914848951582226,
+   "pauseDb": -40.19282656057869,
+   "speechFrames": 614,
+   "jitter": 1.104097636151371,
+   "skipped": false,
+   "seconds": 2.511
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Editor · Podcast (before)",
+   "hfDb": -0.38641510292183545,
+   "hfBandDb": [
+    0.5372419141290301,
+    -1.8071823362093067,
+    0.7164477399212652
+   ],
+   "lsdLow": 8.11128466245385,
+   "lsdHigh": 8.252122095351032,
+   "warble": 2.8257343407767372,
+   "tailDb": 16.589746404589675,
+   "pauseDb": -46.01864793393599,
+   "speechFrames": 614,
+   "jitter": 1.0884248598891213,
+   "skipped": false,
+   "seconds": 0.667
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Studio · Podcast (after)",
+   "hfDb": 0.4008634972930568,
+   "hfBandDb": [
+    0.3822901450030738,
+    -0.2280734905942543,
+    1.2855178528237161
+   ],
+   "lsdLow": 8.010754118617744,
+   "lsdHigh": 8.154225494947449,
+   "warble": 2.6599464836264217,
+   "tailDb": 14.820770677516029,
+   "pauseDb": -36.71245822086143,
+   "speechFrames": 614,
+   "jitter": 0.8998109878522347,
+   "skipped": true,
+   "seconds": 1.471
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Studio · Auto (after)",
+   "hfDb": 0.6226506614361877,
+   "hfBandDb": [
+    0.508038958326968,
+    0.18530380486718023,
+    1.337384957614094
+   ],
+   "lsdLow": 7.502292847283719,
+   "lsdHigh": 7.630794035183445,
+   "warble": 2.6644171046108895,
+   "tailDb": 13.852449124929723,
+   "pauseDb": -37.5097522756833,
+   "speechFrames": 614,
+   "jitter": 1.025606430326694,
+   "skipped": true,
+   "seconds": 1.357
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Studio · Natural voice",
+   "hfDb": 0.8778323613351607,
+   "hfBandDb": [
+    0.6882716221063934,
+    0.6808076344162552,
+    1.3148399557130501
+   ],
+   "lsdLow": 8.857167768296456,
+   "lsdHigh": 9.583355335638704,
+   "warble": 2.6803245769939212,
+   "tailDb": 17.128748579452047,
+   "pauseDb": -36.23036496690693,
+   "speechFrames": 614,
+   "jitter": 0.4384599671462314,
+   "skipped": true,
+   "seconds": 1.533
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Editor · Podcast (after)",
+   "hfDb": 0.1321182113193753,
+   "hfBandDb": [
+    0.2690714986753573,
+    -0.4711088776796224,
+    0.8961283186777091
+   ],
+   "lsdLow": 8.247629506691503,
+   "lsdHigh": 8.27346459124731,
+   "warble": 2.8262807208419365,
+   "tailDb": 17.02991722573725,
+   "pauseDb": -45.59622912718412,
+   "speechFrames": 614,
+   "jitter": 1.0830005866990473,
+   "skipped": false,
+   "seconds": 0.532
+  },
+  {
+   "clip": "real · echoey room (0.6 s)",
+   "config": "Editor · Natural voice",
+   "hfDb": 0.35628106483905975,
+   "hfBandDb": [
+    0.3881530895511167,
+    0.1240615904293687,
+    0.7012764386919708
+   ],
+   "lsdLow": 8.232158921280229,
+   "lsdHigh": 8.843735652144854,
+   "warble": 2.7269399982460727,
+   "tailDb": 16.942364529862708,
+   "pauseDb": -43.012426377530595,
+   "speechFrames": 614,
+   "jitter": 0.5366417672403944,
+   "skipped": false,
+   "seconds": 0.574
+  }
+ ],
+ "exportRows": [
+  {
+   "format": "MP3 128 kbps (LAME, as in the app)",
+   "hfDb": 0.006546671037992224,
+   "bands": [
+    -0.004079762454466618,
+    0.006881366505868236,
+    0.009291349986267683
+   ]
+  },
+  {
+   "format": "MP3 192 kbps (LAME, as in the app)",
+   "hfDb": -0.004352355113835138,
+   "bands": [
+    -0.005505202975163215,
+    -0.006391098273558882,
+    0.0004364841952346765
+   ]
+  },
+  {
+   "format": "MP3 256 kbps (LAME, as in the app)",
+   "hfDb": -0.0002893179350398345,
+   "bands": [
+    -0.0036753318166002913,
+    0.0030611324685354546,
+    -0.0028727872192781945
+   ]
+  },
+  {
+   "format": "Opus 64 kbps (libopus, stand-in for the browser encoder)",
+   "hfDb": 0.030130732561030493,
+   "bands": [
+    0.015104811084000858,
+    0.02984294870995363,
+    0.036586978078855026
+   ]
+  },
+  {
+   "format": "Opus 96 kbps (libopus, stand-in for the browser encoder)",
+   "hfDb": -0.003926934333086107,
+   "bands": [
+    0.060347632052828004,
+    -0.017632360263434954,
+    -0.02619329501634926
+   ]
+  },
+  {
+   "format": "Opus 128 kbps (libopus, stand-in for the browser encoder)",
+   "hfDb": 0.017282269472556955,
+   "bands": [
+    0.039497132436805416,
+    0.01503898316079777,
+    0.0040388046363393215
+   ]
+  }
+ ]
+}

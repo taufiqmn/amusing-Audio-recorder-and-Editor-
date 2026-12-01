@@ -230,7 +230,7 @@ async def main():
         # ---------------- accessibility (axe-core, test only) ----------------
         actx = await b.new_context(viewport={'width': 1280, 'height': 900}, bypass_csp=True); ap = await actx.new_page()
         tot = {}
-        for tab in ('enhance', 'convert', 'mic'):
+        for tab in ('enhance', 'convert', 'mic', 'autotune'):
             await ap.goto(BASE + '#' + tab); await ap.wait_for_function('window.__studio'); await ap.add_script_tag(path=AXE)
             r = await ap.evaluate("async()=>{const r=await axe.run(document,{resultTypes:['violations']});return r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+' ('+v.nodes.length+')')}")
             tot[tab] = r

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0: Natural voice + Autotune
+- **Less robotic, crisper Enhance** (editor and Studio), measured in `docs/TUNING.md`:
+  - Studio noise tracker can no longer climb into the voice (it removed the quiet parts of clean speech: the "underwater/robot" sound).
+  - Noise removal and the gap gate are skipped on recordings that are already quiet; echo removal is skipped in dry rooms.
+  - New default preset **Natural voice**; new **Naturalness** slider (blends the original voice back in while you speak; pauses stay clean); de-esser only reacts to harsh S sounds; slower gate release keeps breaths and word endings.
+  - New **Presence and air** stage after noise removal (2–5 kHz lift + air shelf) with an optional alias-free **harmonic exciter**.
+- **Autotune** page (`/studio/#autotune`, and an Autotune button in the recorder header): YIN pitch detection with octave-error guard, key detection, key/scale, retune speed, amount, humanize, reference pitch, live pitch graph, A/B, undo, WAV/MP3/FLAC/Opus download, send back to the timeline. Formant-preserving TD-PSOLA in the worker, streamed.
+- Tests: `tests/autotune.test.mjs`, `tests/voice-quality.test.mjs`, `tests/e2e_autotune.py`, A/B run `tests/ab-voice.mjs`; `npm test` now runs every file even if one fails.
+- Service-worker versions bumped (`takeflow-v2.1.0`, `enhance-studio-v1.1.0`).
+
 ## 2.0.0: Timeline home page + Enhance Studio
 - Home page is now a clip-based timeline editor: cutter (C), select (S), undo, record at the playhead, Fill gaps switch, customizable keyboard shortcuts.
 - The earlier Takeflow editor moved to `/classic`.

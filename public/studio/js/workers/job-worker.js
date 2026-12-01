@@ -4,6 +4,7 @@ import '../io/encoders-core.js';
 import { enhance, FS } from '../engine/chain.js';
 import { Analyzer, BlendMeter, spectrogram } from '../engine/analyze.js';
 import { TruePeakLimiter, dbToGain } from '../engine/stages.js';
+import { PitchTracker, detectKey, correctionCurve, AutotuneRenderer } from '../engine/autotune.js';
 import createRN from '../vendor/rnnoise.js';
 import { readHeader, pcmBlocks, StreamResampler, WavWriter, Mp3Writer, FlacWriter, WebCodecsWriter } from '../io/io.js';
 
@@ -137,6 +138,28 @@ async function runConvert(job, src) {
   post({ id: job.id, type: 'done', blob, rate: out.rate, channels: nOut, frames: out.frames, peaksIn: pin.pk, report: { before: { loudness: meter.EA.length ? meter.loudness() : null }, gainDb: 20 * Math.log10(gain), trimmedSec: (src.total - want) / FS } });
 }
 
+/* ---------------- Autotune: pass 1 pitch track (streamed), pass 2 render (streamed) ---------------- */
+const monoOf = (b) => (b.length === 1 ? b[0] : b[0].map((v, i) => (v + b[1][i]) / 2));
+async function runPitch(job, src) {
+  const tr = new PitchTracker(FS); let done = 0, last = 0;
+  for await (const b of src.open()) { tr.push(monoOf(b)); done += b[0].length; const now = Date.now(); if (now - last > 150) { last = now; post({ id: job.id, type: 'progress', stage: 'Finding the pitch', value: done / src.total }); } }
+  const track = tr.finish(); const key = detectKey(track, job.opts?.ref ?? 440);
+  post({ id: job.id, type: 'done', track, key, nCh: src.nCh, rate: src.rate });
+}
+async function runAutotune(job, src) {
+  const o = job.opts; const track = o.track; const curve = correctionCurve(track, o.params);
+  const r = new AutotuneRenderer(FS, src.nCh, track, curve);
+  // 32-bit float WAV at the file's own sample rate and channel count: lossless, re-encoded only on download
+  const out = await new Output('wav', { bits: 32, rate: 0, tags: {} }, src.nCh, src.rate).init(); let done = 0, last = 0;
+  for await (const b of src.open()) {
+    const y = r.push(b); if (y[0].length) await out.write(y); done += b[0].length;
+    const now = Date.now(); if (now - last > 150) { last = now; post({ id: job.id, type: 'progress', stage: 'Correcting', value: done / src.total }); }
+  }
+  const y = r.finish(); if (y[0].length) await out.write(y);
+  const blob = await out.finish();
+  post({ id: job.id, type: 'done', blob, rate: out.rate, channels: src.nCh, frames: out.frames });
+}
+
 async function runAnalyse(job, src) {
   const a = new Analyzer(src.nCh, FS); for await (const b of src.open()) a.process(b);
   post({ id: job.id, type: 'done', analysis: a.result() });
@@ -148,6 +171,8 @@ self.onmessage = async (e) => {
     const src = await source(job.src);
     if (job.mode === 'convert') await runConvert(job, src);
     else if (job.mode === 'analyse') await runAnalyse(job, src);
+    else if (job.mode === 'pitch') await runPitch(job, src);
+    else if (job.mode === 'autotune') await runAutotune(job, src);
     else await runEnhance(job, src);
   } catch (err) {
     console.warn(err);

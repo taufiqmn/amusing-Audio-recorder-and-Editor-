@@ -1,6 +1,6 @@
 {
   "name": "takeflow",
-  "version": "1.1.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Takeflow: browser voice recorder and editor with punch-in recording, AI noise removal and studio presets.",
   "type": "module",
@@ -8,6 +8,7 @@
     "test": "node tests/run-all.mjs",
     "test:e2e": "bash tests/run-e2e.sh",
     "test:long": "node tests/long.mjs 10 60",
+    "test:ab": "bash tests/get-samples.sh && node tests/ab-voice.mjs",
     "serve": "python3 tests/serve.py 8080 public"
   },
   "license": "MIT"
