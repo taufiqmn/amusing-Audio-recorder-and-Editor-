@@ -172,7 +172,7 @@ export function initAutotune({ toast, announce, codecs, download, FORMAT_LABEL, 
     if (acked) { toast('Sent to the recorder tab. Switch to it to hear the result.'); return; }
     // no recorder open: store it and open one, which picks it up on load
     try { await handoff('put', 'to-timeline', msg); } catch { toast('Could not hand the audio over. Download it and import it in the recorder instead.'); return; }
-    window.open('../index.html#from-autotune', '_blank', 'noopener'); toast('Opened the recorder with the corrected audio.');
+    window.open('/#from-autotune', '_blank', 'noopener'); toast('Opened the recorder with the corrected audio.');
   });
 
   /* ---------- picking files ---------- */

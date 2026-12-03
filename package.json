@@ -1,6 +1,6 @@
 {
   "name": "takeflow",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "Takeflow: browser voice recorder and editor with punch-in recording, AI noise removal and studio presets.",
   "type": "module",

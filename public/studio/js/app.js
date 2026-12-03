@@ -30,13 +30,28 @@ const announce = (m) => { $('#sr').textContent = m; };
 /* ---------------- routing ---------------- */
 const PAGES = ['enhance', 'convert', 'mic', 'autotune'];
 let atUI = null;
+// Opened by the recorder's Autotune button? (read now: the Autotune page removes ?from= from the address later)
+const FROM_TIMELINE = new URLSearchParams(location.search).get('from') === 'timeline';
 function route() {
   const tab = (location.hash || '#enhance').slice(1); const t = PAGES.includes(tab) ? tab : 'enhance';
+  // an empty or unknown address (#, #foo) becomes #enhance without adding a history entry, so Back still works
+  if (tab !== t || !location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + t);
   for (const p of PAGES) $('#page-' + p).hidden = p !== t;
   if (t === 'autotune') atUI?.onShow();
   $$('.tab[data-tab]').forEach((a) => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 addEventListener('hashchange', route);
+// "Back to timeline": the timeline lives in the recorder tab that opened this one, so close this tab and leave that one alone.
+// If the browser will not close it (the tab was opened by hand), go to the recorder in this tab instead.
+function backToRecorder(e) {
+  if (!FROM_TIMELINE) return; // a normal visit: the plain link goes to the recorder in this same tab
+  e.preventDefault();
+  try { window.close(); } catch {}
+  setTimeout(() => { location.href = '/'; }, 300);
+}
+$('#backTimeline').hidden = !FROM_TIMELINE;
+$('#backTimeline').addEventListener('click', backToRecorder);
+$('#openRecorder').addEventListener('click', backToRecorder);
 
 /* ---------------- presets & controls ---------------- */
 const SLIDERS = [

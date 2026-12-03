@@ -1,5 +1,21 @@
 # Test report
 
+## 2.1.1 (navigation fix), run 2026-12-03
+
+**Environment:** Linux sandbox, Node v22, Chromium (Playwright), `tests/serve.py` with `CLEAN_URLS=1` (Vercel-style 308 redirects for `/index.html`, `/classic.html`, `/studio/index.html`).
+
+| Suite | Result |
+|---|---|
+| Navigation (`tests/e2e_nav.py`): both service workers active, no redirected response in any cache, logo and Record and Edit from all four Studio tabs online and offline, Back between tabs, unknown hash, Back to timeline, no console errors | 22/22 (on the 2.1.0 code the 8 online navigations ended on Chrome's error page and the caches held 3 redirected responses) |
+| Browser: classic editor (`tests/e2e_browser.py`) | 28/28 |
+| Browser: Studio incl. axe-core (`tests/e2e_studio.py`) | 38/38 |
+| Browser: Autotune (`tests/e2e_autotune.py`) | 22/25. The 3 failures are `ERR_TUNNEL_CONNECTION_FAILED` for Google Fonts, which this sandbox cannot reach; the 2.1.0 code fails the same 3 here. |
+| Unit tests (`npm test`) | same 6 known Studio-engine failures as 2.1.0; no new failure (the DSP code was not changed) |
+
+Not verified: the real Vercel deployment, Firefox and Safari. `window.close()` for "Back to timeline" was only tested in Chromium with a tab opened by script.
+
+---
+
 ## 2.1.0 (Natural voice + Autotune), run 2026-11-30
 
 **Environment:** Intel Xeon @ 2.1–2.3 GHz, 2 cores, Node v22.23.5, Chromium 1243 (Playwright), Linux. Real-speech clips from `tests/get-samples.sh` (see `docs/TUNING.md`).

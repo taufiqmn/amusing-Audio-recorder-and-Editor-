@@ -7,9 +7,11 @@ node -e "import('./tests/helpers.mjs').then(({synthSpeech})=>{const fs=require('
 python3 tests/serve.py 8765 public & S1=$!
 python3 tests/serve.py 8770 public & S2=$!
 python3 tests/serve.py 8780 public & S3=$!
-trap 'kill $S1 $S2 $S3' EXIT
+CLEAN_URLS=1 python3 tests/serve.py 8791 public & S4=$!
+trap 'kill $S1 $S2 $S3 $S4' EXIT
 node tests/make_autotune_fixture.mjs /tmp/at-fx >/dev/null
 sleep 1
 FAKE_MIC=/tmp/mic.wav TAKEFLOW_URL=http://localhost:8765/classic.html python3 tests/e2e_browser.py
 python3 tests/e2e_studio.py
 python3 tests/e2e_autotune.py
+python3 tests/e2e_nav.py
